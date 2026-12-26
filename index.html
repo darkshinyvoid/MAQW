@@ -1649,7 +1649,7 @@ function ctxMenu(items,id){
   const rb=(i,k)=>{const b=h("button","rxe"+(i===myI?" on":""));if(RXS[i])b.innerHTML=rxAni(i);else b.textContent=REACTS[i];b.style.setProperty("--i",k);b.onclick=()=>pick(i);return b};
   const setPill=exp=>{
     pill.replaceChildren();pill.className=exp?"rxg lq":"rxp lq"+(me?" r":"");
-    if(cur&&cur.type==="channel"&&cur.data&&Array.isArray(cur.data.rx)){cur.data.rx.forEach((i,k)=>pill.append(rb(i,k)));return}
+    if(cur&&cur.type==="channel"){chRx(cur.data).forEach((i,k)=>pill.append(rb(i,k)));return}
     if(!exp){QUICK.forEach((i,k)=>pill.append(rb(i,k)));
       const x=mkB("chevd","rxm","Ещё");x.onclick=()=>{if(lpHold||Date.now()<lpUntil)return;setPill(true);mw.style.display="none";if(fits)requestAnimationFrame(layout)};pill.append(x)}
     else PICK.forEach((i,k)=>pill.append(rb(i,k)));
@@ -2382,15 +2382,33 @@ function msgMenu(id){
     {i:"eyeoff",t:"Удалить у меня",f:()=>hideForMe(c,id)},
     (me||own)&&{i:"trash",t:"Удалить у всех",d:1,f:()=>delMsg(id,m)}],top);
 }
+/* разрешённые реакции канала: если владелец их не настраивал, доступны базовые */
+const chRx=d=>d&&Array.isArray(d.rx)?d.rx:QUICK;
+/* только ключи самих реакций: в reactions лежат ещё просмотры (w), комментарии (n, nu, q), голоса (v0…) и таймер (t) */
+const RXK=/^(r\d+|c[a-z0-9]+)$/;
+/* мгновенная перерисовка реакций под постом, не дожидаясь сервера */
+function paintRx(c,id,reactions){
+  const d=c.docs.find(x=>x.id===id),el=c.els.get(id);if(cur!==c||!d||!el)return;
+  const l=E("msgs"),atB=l.scrollHeight-l.scrollTop-l.clientHeight<140;
+  patchRx(c,el,{...d.data({serverTimestamps:"estimate"}),reactions},id);
+  if(atB)l.scrollTop=l.scrollHeight;
+}
 async function react(id,i){
-  const c=cur,d=c.docs.find(x=>x.id===id);if(!d)return;
+  const c=cur,d=c&&c.docs.find(x=>x.id===id);if(!d)return;
   if(c.data&&c.data.noReact&&!isAdm(c.data))return toast("Реакции в этом чате отключены");
-  const rx=d.data().reactions||{},had=(rx["r"+i]||[]).includes(uid),up={};
-  if(!had&&c.type==="channel"&&c.data&&Array.isArray(c.data.rx)&&!c.data.rx.includes(i))return toast("Эта реакция в канале отключена");
-  Object.keys(rx).forEach(k=>{if(k!=="r"+i&&(rx[k]||[]).includes(uid))up["reactions."+k]=arrayRemove(uid)});
-  up["reactions.r"+i]=had?arrayRemove(uid):arrayUnion(uid);
+  const rx=d.data().reactions||{},key="r"+i,arr=rx[key]||[],had=arr.includes(uid),up={},next={...rx};
+  if(!had&&c.type==="channel"&&!chRx(c.data).includes(i))return toast("Эта реакция в канале отключена");
+  Object.keys(rx).forEach(k=>{if(k!==key&&RXK.test(k)&&Array.isArray(rx[k])&&rx[k].includes(uid)){up["reactions."+k]=arrayRemove(uid);next[k]=rx[k].filter(x=>x!==uid)}});
+  up["reactions."+key]=had?arrayRemove(uid):arrayUnion(uid);
+  next[key]=had?arr.filter(x=>x!==uid):[...arr,uid];
   if(!had)popKey={id,i,t:Date.now()};S.vib&&navigator.vibrate&&navigator.vibrate(10);
-  try{await updateDoc(doc(db,"chats",c.cid,"messages",id),up)}catch(e){toast("Ошибка: "+(e.code||e.message))}
+  paintRx(c,id,next);
+  try{await updateDoc(doc(db,"chats",c.cid,"messages",id),up)}
+  catch(err){
+    console.warn("Реакция не записана:",err);popKey=null;
+    const f=c.docs.find(x=>x.id===id);if(f)paintRx(c,id,f.data().reactions||{});
+    toast(err.code==="permission-denied"?"Реакция не сохранена: нет доступа (permission-denied). Проверьте правила Firestore":"Реакция не сохранена: "+(err.code||err.message),5000);
+  }
 }
 function setReply(id,m){const c=cur;c.edit=null;c.reply={id,name:m.from===uid?"Вы":((cache[m.from]||{}).name||"…"),text:previewOf(m).slice(0,80)};showRE("Ответ: "+c.reply.name,c.reply.text);E("mt").focus()}
 function setEdit(id,m){const c=cur;c.reply=null;c.edit=id;showRE("Редактирование",(m.text||"").slice(0,80));E("mt").value=m.text||"";grow();toggleSend();E("mt").focus()}
