@@ -3819,7 +3819,10 @@ function openComments(id){
   const msgOf=()=>{const d=c.docs.find(y=>y.id===id);return d?d.data({serverTimestamps:"estimate"}):{}};
   const ref=()=>doc(db,"chats",c.cid,"messages",id);
   const col=()=>collection(db,"chats",c.cid,"messages",id,"comments");
-  let fresh=[],ver=0;
+  let fresh=[],ver=0,healed=false;
+  const heal=q=>{if(healed||q.metadata.fromCache||q.metadata.hasPendingWrites||q.size>=200)return;healed=true;
+    const real=new Set(q.docs.map(d=>d.data().from)),gone=((msgOf().reactions||{}).nu||[]).filter(u=>!real.has(u));
+    if(gone.length)updateDoc(ref(),{"reactions.nu":arrayRemove(...gone)}).catch(()=>{})};
   const draw=async()=>{
     const my=++ver,old=cmList(msgOf()).map(y=>({u:y.u,t:y.t,x:y.x,raw:y.raw})),l=[...old,...fresh].sort((p,q)=>p.t-q.t);
     const us=await Promise.all([...new Set(l.map(y=>y.u))].map(i=>getUser(i,60000))),mp={};us.forEach(u=>mp[u.id]=u);
@@ -3831,14 +3834,14 @@ function openComments(id){
       const u=mp[y.u]||{id:y.u,name:"Удалённый аккаунт"},r=h("div","cs-row"),body=h("div","cs-body"),hd=h("div","cs-who");
       hd.append(nmEl(u.name?u:{...u,name:"Удалённый аккаунт"},"b"),h("small","",agoTxt(y.t)));body.append(hd,h("div","cs-text",y.x));r.append(av(u,36),body);
       if(boss||(y.id&&y.u===uid)){const del=mkB("trash","cs-del","Удалить");del.onclick=async()=>{try{
-          if(y.id){await deleteDoc(doc(col(),y.id));await updateDoc(ref(),{"reactions.n":increment(-1)})}
+          if(y.id){await deleteDoc(doc(col(),y.id));const rest=await getDocs(query(col(),where("from","==",y.u),limit(1)));await updateDoc(ref(),{"reactions.n":increment(-1),...(rest.empty?{"reactions.nu":arrayRemove(y.u)}:{})})}
           else{await updateDoc(ref(),{"reactions.q":arrayRemove(y.raw)});setTimeout(draw,60)}
         }catch(e){toast("Ошибка: "+(e.code||e.message))}};r.append(del)}
       list.append(r);
     });
     if(low)list.scrollTop=list.scrollHeight;
   };
-  const unsub=onSnapshot(query(col(),orderBy("t"),limitToLast(200)),q=>{fresh=q.docs.map(d=>{const v=d.data({serverTimestamps:"estimate"});return{id:d.id,u:v.from,x:String(v.text),t:v.t&&v.t.toMillis?v.t.toMillis():Date.now()}});draw()},e=>toast("Комментарии не загрузились: "+(e.code||e.message)));
+  const unsub=onSnapshot(query(col(),orderBy("t"),limitToLast(200)),q=>{fresh=q.docs.map(d=>{const v=d.data({serverTimestamps:"estimate"});return{id:d.id,u:v.from,x:String(v.text),t:v.t&&v.t.toMillis?v.t.toMillis():Date.now()}});heal(q);draw()},e=>toast("Комментарии не загрузились: "+(e.code||e.message)));
   const send=mkB("send","cs-send","Отправить");send.disabled=true;
   const sync=()=>send.disabled=!inp.value.trim();
   const go=async()=>{
