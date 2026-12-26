@@ -275,7 +275,6 @@ html[data-wall=dots] #chatv{background:radial-gradient(var(--dot) 1.6px,transpar
 .tcard .b2{display:block;height:18px;width:56%;border-radius:10px 10px 3px 10px;background:linear-gradient(135deg,var(--a1),var(--a2) 60%,var(--a3));align-self:flex-end}
 .tcard span{text-align:center;margin-top:6px}
 .pvw{border-radius:26px;padding:14px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px;border:1px solid var(--bd);background:radial-gradient(80% 60% at 10% 0%,var(--g1),transparent 70%),var(--bg0)}
-@media(min-width:800px){#app,#chatv,#sp{left:50%;right:auto;width:560px;transform:translateX(-50%)}#chatv{border-left:1px solid var(--bd);border-right:1px solid var(--bd)}}
 
 /* ===== v4: иконки, логотип, PWA ===== */
 html{-webkit-text-size-adjust:100%}
@@ -1177,7 +1176,7 @@ html:not(.noblur) #ov.fwov{-webkit-backdrop-filter:blur(12px)!important;backdrop
 #pcempty{display:none}
 /* ===== ПК: две колонки ===== */
 @media (min-width:768px){
-:root{--lw:clamp(320px,30vw,380px)}
+:root{--lw:360px}
 html,body{height:100%;overflow:hidden}
 #app::before{content:"";position:absolute;top:0;bottom:0;left:var(--lw);width:1px;background:rgba(127,127,150,.28);z-index:8}
 #top,#app .view{left:0;right:auto!important;width:var(--lw)!important;max-width:none!important;margin:0!important;box-sizing:border-box}
@@ -1248,13 +1247,40 @@ html:not(.noblur) #mpl{-webkit-backdrop-filter:blur(20px) saturate(180%)!importa
 .mp-line::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:8px;margin-top:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px #a78bfa}
 .mp-line::-moz-range-track{height:3px;border-radius:2px;background:rgba(255,255,255,.16)}.mp-line::-moz-range-progress{height:3px;background:#a78bfa}.mp-line::-moz-range-thumb{width:8px;height:8px;border:0;background:#fff}
 /* экраны уступают место капсуле, фон остаётся под ней */
+@media (max-width:767px){
 body.mpon #top{top:72px}
 body.mpon #v-chats.view{padding-top:calc(156px + env(safe-area-inset-top,0px))}
 body.mpon #v-contacts.view,body.mpon #v-settings.view{padding-top:calc(92px + env(safe-area-inset-top,0px))}
 body.mpon #v-profile.view{padding-top:calc(74px + env(safe-area-inset-top,0px))}
 body.mpon #chatv,body.mpon #sp{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+}
+@media (min-width:768px){
+#mpl{left:calc(var(--lw) + 10px)}
+body.mpon #chatv{padding-top:calc(72px + env(safe-area-inset-top,0px))}
+}
 body:has(#viewer[style*="flex"]) #mpl,body:has(.svw) #mpl,body:has(.se) #mpl,body:has(#lock[style*="flex"]) #mpl{display:none}
 @media (prefers-reduced-motion:reduce){#mpl .mp-eq i,.mp-name b.run{animation:none!important}}
+/* ===== каркас: ничего, кроме списков, не прокручивается ===== */
+html,body{height:100%;height:100dvh;overflow:hidden}
+#app{position:fixed;top:0;left:0;right:0;bottom:auto;height:100%;height:100dvh;overflow:hidden}
+#nav{animation:none!important;transition:none!important;margin:0!important;box-sizing:border-box;height:72px;align-items:stretch}
+#nav button{box-sizing:border-box;height:100%;margin:0;scale:none!important;transition:color .2s,background-color .2s!important}
+@media (max-width:767px){
+#nav{transform:translateZ(0)!important}
+body:has(#app input:focus) :is(#nav,#fab,#fab2){visibility:hidden}
+}
+/* пост канала: пузырь и «Переслать» одним блоком */
+.pline{display:inline-flex;align-items:flex-end;gap:8px;max-width:100%}
+.pline>.msg{flex:0 1 auto;min-width:0;max-width:calc(100vw - 72px)!important}
+.pline>.psh{margin:0 0 2px}
+.mrow:not(.me)>.pline>.msg{border-bottom-left-radius:4px!important}.mrow.me>.pline>.msg{border-bottom-right-radius:4px!important}
+@media (min-width:768px){
+#chatv{left:var(--lw)!important;right:0!important;width:auto!important;transform:none!important;border-left:1px solid var(--bd)}
+#chead .back{display:none!important}#chead{padding-left:14px}
+body:has(#chatv[style*="flex"]) #pcempty{display:none}
+#sp{transform:none}
+.pline>.msg{max-width:min(520px,calc(100vw - var(--lw) - 90px))!important}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mqlogo" viewBox="0 0 1062 1087"><path fill-rule="evenodd" d="M0 374L270 374L286 109L393 374L666 374L771 108L788 374L1058 373L977 0L607 0L527 243L436 0L81 0Z"/><path fill-rule="evenodd" d="M138 601L247 601L269 570L408 570L430 601L543 601L420 445L259 445ZM294 536L335 481L339 478L383 537Z"/><path fill-rule="evenodd" d="M546 512L546 532L552 549L566 566L580 576L596 584L625 593L658 599L697 602L735 625L779 644L855 613L804 601L859 592L900 576L912 568L924 555L931 542L934 528L933 509L925 491L911 476L896 466L876 457L852 450L781 441L683 442L637 448L609 455L580 468L566 478L553 493ZM648 517L652 507L659 499L677 490L713 484L766 484L799 489L819 498L827 506L830 512L831 529L827 538L819 546L802 554L765 560L715 560L685 556L667 550L652 537L648 526Z"/><path fill-rule="evenodd" d="M140 1086L447 1086L529 878L536 893L601 1086L922 1086L1061 712L807 711L752 945L670 711L392 712L308 942L254 711L1 711Z"/></symbol></svg><svg id="rxdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="rg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.45" stop-color="#ec4899"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="rg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="rg-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#fb923c"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="rg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="rg-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="rg-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="0.55" stop-color="#c026d3"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="rg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecaca"/><stop offset="0.5" stop-color="#ef4444"/><stop offset="1" stop-color="#9f1239"/></linearGradient><linearGradient id="rg-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs></svg>
 
@@ -1556,7 +1582,7 @@ function ctxMenu(items,id){
    if(dels.length)items.push({i:"trash",t:"Удалить",d:1,f:dels.length===1?dels[0].f:()=>menu(dels)})}
   if(cur&&cur.type==="channel"&&!isAdm(cur.data)){
     const d=cur.docs.find(x=>x.id===id),m=d?d.data():{},has=t=>items.some(i=>i.t===t);
-    if(cur.data.cm&&!has("Ответить"))items.unshift({i:"reply",t:"Ответить",f:()=>openComments(id)});
+    if(cur.data.cm!==false&&!has("Ответить"))items.unshift({i:"reply",t:"Ответить",f:()=>openComments(id)});
     items=items.filter(i=>i.t!=="Комментарии");
     const at=items.findIndex(i=>i.t==="Переслать");items.splice(at<0?items.length:at,0,{i:"link",t:"Копировать ссылку",f:()=>msgLink(id)},...(m.type==="image"?[{i:"download",t:"Скачать",f:()=>saveImg(m,id)}]:m.file&&m.file.id?[{i:"download",t:"Скачать",f:()=>saveFile(cur.cid,m)}]:[]));
   }
@@ -2098,7 +2124,7 @@ function bars(){
 }
 E("ros").innerHTML=SV("search");E("rod").innerHTML=SV("chat");
 E("ros").onclick=()=>{E("sbar").style.display="flex";E("sq").focus()};
-E("rod").onclick=()=>{const c=cur;if(!(c.data&&c.data.cm))return toast("Комментарии в этом канале выключены");const l=[...c.docs].reverse(),d=l.find(x=>cmList(x.data()).length)||l[0];d?openComments(d.id):toast("Постов пока нет")};
+E("rod").onclick=()=>{const c=cur;if(!c.data||c.data.cm===false)return toast("Комментарии в этом канале выключены");const l=[...c.docs].reverse(),d=l.find(x=>cmList(x.data()).length)||l[0];d?openComments(d.id):toast("Постов пока нет")};
 E("rom").onclick=()=>{const id=cur.cid;Lx.mute=Lx.mute.includes(id)?Lx.mute.filter(x=>x!==id):[...Lx.mute,id];saveL();bars()};
 function headMenu(){
   const c=cur,pin=Lx.pin.includes(c.cid),mu=isMuted(c.cid),own=c.data&&c.data.owner===uid;
@@ -2225,7 +2251,7 @@ function buildMsg(d,m,t){
   if(me){const tk=h("span","","✓");mt.append(tk);c.tk.set(id,{el:tk,t,p:d.metadata.hasPendingWrites})}
   if(c.type==="channel"){const v=h("span","chv");v.title="Просмотры";v.append(mkI("eye"),h("span","",String(viewsOf(m))));mt.insertBefore(v,me?mt.lastChild.previousSibling:mt.lastChild)}
   if(m.from!==uid&&c.type==="channel"&&!ghostOn(prof)&&!(Lx.vw2||{})[id])queueMicrotask(()=>viewObs(c).observe(b));b.append(mt);if(m.type==="image"&&!m.text){const im=b.querySelector(":scope>.pimg");if(im){const box=h("div","imw");im.before(box);box.append(im,mt)}}
-  {const ft=chFoot(c,id,m);if(ft)b.append(ft)}w.append(b);if(c.type==="channel"&&["text","image","sticker"].includes(m.type)){const sh=mkB("forward","psh","Переслать");sh.onclick=e=>{e.stopPropagation();fwd(m)};w.append(sh)}if(c.trs&&c.trs.has(id))queueMicrotask(()=>translateMsg(id,m,true));if(c.trs&&c.trs.has("t"+id))queueMicrotask(()=>transcribeMsg(c.cid,m,id,true));return w;
+  {const ft=chFoot(c,id,m);if(ft)b.append(ft)}w.append(b);if(c.type==="channel"&&["text","image","sticker"].includes(m.type)){const sh=mkB("forward","psh","Переслать");sh.onclick=e=>{e.stopPropagation();fwd(m)};const line=h("div","pline");b.replaceWith(line);line.append(b,sh)}if(c.trs&&c.trs.has(id))queueMicrotask(()=>translateMsg(id,m,true));if(c.trs&&c.trs.has("t"+id))queueMicrotask(()=>transcribeMsg(c.cid,m,id,true));return w;
 }
 async function getBlobUrl(cid,f,prog){
   if(urls.has(f.id))return urls.get(f.id);
@@ -2272,7 +2298,7 @@ function msgMenu(id){
     m.type==="stickerpack"&&{i:"plus",t:"Добавить набор стикеров",f:()=>importPack(m)},
     ((m.text&&m.type!=="poll")&&{i:"globe",t:"Перевести",f:()=>translateMsg(id,m)}),
     (m.type==="voice"&&{i:"lines",t:"Расшифровать",f:()=>transcribeMsg(c.cid,m,id)}),
-    ((c.type==="channel"&&c.data&&c.data.cm)&&{i:"chat",t:"Комментарии",f:()=>openComments(id)}),
+    ((c.type==="channel"&&c.data&&c.data.cm!==false)&&{i:"chat",t:"Комментарии",f:()=>openComments(id)}),
     {i:"timer",t:"Напомнить",f:()=>remMenu(id,m)},
     {i:"link",t:"Копировать ссылку",f:()=>msgLink(id)},
     {i:"check",t:"Выбрать",f:()=>selStart(id)},
@@ -2862,7 +2888,7 @@ async function openInfo(){
     tg(isCh?"Скрыть подписчиков":"Скрыть участников","Обычные "+(isCh?"подписчики":"участники")+" увидят только число и администраторов.",()=>!!d.hideMem,v=>up({hideMem:v}));
     tg("Защита от копирования и пересылки","Сообщения нельзя копировать, пересылать и сохранять. Администраторов это не касается.",()=>!!d.noFwd,v=>up({noFwd:v}));
     tg("Разрешить реакции",null,()=>!d.noReact,v=>up({noReact:!v}));
-    if(isCh){tg("Подписывать посты автором","В постах будет имя того, кто их опубликовал, а не название канала.",()=>!!d.sign,v=>up({sign:v}));tg("Комментарии к постам","Подписчики смогут писать комментарии под постами.",()=>!!d.cm,v=>up({cm:v}));const sb=mkBT("btn g","lines","Статистика канала");sb.onclick=chStats;b.append(sb)}
+    if(isCh){tg("Подписывать посты автором","В постах будет имя того, кто их опубликовал, а не название канала.",()=>!!d.sign,v=>up({sign:v}));tg("Комментарии к постам","Подписчики смогут писать комментарии под постами.",()=>d.cm!==false,v=>up({cm:v}));const sb=mkBT("btn g","lines","Статистика канала");sb.onclick=chStats;b.append(sb)}
     else{
       tg("Только админы пишут","Остальные участники смогут только читать.",()=>!!d.lock,v=>up({lock:v}));
       const r=h("div","srow col2");r.append(h("b","","Медленный режим"),h("div","sub wrap","Как часто участник может отправлять сообщения."));
@@ -3759,9 +3785,9 @@ const cmList=m=>(m.reactions&&Array.isArray(m.reactions.q)?m.reactions.q:[]).fil
 const cmWord=n=>{const a=n%10,b2=n%100;return a===1&&b2!==11?"комментарий":a>=2&&a<=4&&(b2<10||b2>=20)?"комментария":"комментариев"};
 function chFoot(c,id,m){
   if(c.type!=="channel")return null;
-  if(!(c.data&&c.data.cm))return null;
+  if(!c.data||c.data.cm===false)return null;
   const f=h("div","chf");
-  if(c.data&&c.data.cm){
+  if(c.data&&c.data.cm!==false){
     const n=cmList(m).length,b=h("button","chc");b.type="button";b.append(mkI("chat"),h("span","chc-av"),h("span","chc-t",n?n+" "+cmWord(n):"Прокомментировать"),h("span","chc-a","›"));
     b.onclick=e=>{e.stopPropagation();openComments(id)};f.append(b);
     const who=[...new Set(cmList(m).sort((p,q)=>q.t-p.t).map(y=>y.u))].slice(0,3);
