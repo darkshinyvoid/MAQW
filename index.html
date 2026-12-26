@@ -3514,9 +3514,11 @@ async function loadStats(box){
     }
     if(onl.length){box.append(h("div","sub lbl","Сейчас в сети"));onl.forEach(u=>{const r=urow(u,"@"+u.username);r.style.marginBottom="6px";r.onclick=()=>openProfile(u.id);box.append(r)})}
     if(last.length){box.append(h("div","sub lbl","Последние регистрации"));last.forEach(u=>{const r=urow(u,"@"+u.username+" · "+new Date(ms(u.createdAt)).toLocaleDateString("ru-RU"));r.style.marginBottom="6px";r.onclick=()=>openProfile(u.id);box.append(r)})}
-    box.append(h("div","sub hint","Обновлено в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+". Считается автоматически каждые 30 секунд."));
+    box.append(h("div","sub hint","Обновлено в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+". Обновляется автоматически раз в 5 минут."));
   }catch(e){
-    box.replaceChildren(h("div","sub hint","Не удалось получить статистику: "+(e.code||e.message)+".\nЕсли это permission-denied, разреши владельцу читать список пользователей в правилах Firestore, например:\nmatch /users/{id} { allow list: if request.auth.uid == \"ВАШ_UID\"; }"));
+    box.replaceChildren(h("div","sub hint",e.code==="resource-exhausted"
+      ?"Исчерпан лимит запросов Firebase (resource-exhausted). Дневной лимит бесплатного тарифа сбрасывается в полночь по тихоокеанскому времени. Расход можно посмотреть в консоли Firebase: Firestore → Usage."
+      :"Не удалось получить статистику: "+(e.code||e.message)+".\nЕсли это permission-denied, разреши владельцу читать список пользователей в правилах Firestore."));
     box.lastChild.style.whiteSpace="pre-line";
   }
 }
@@ -3524,7 +3526,7 @@ function statsBlock(b){
   const s=secBox(b,"Статистика MAQW"),box=h("div","col"),bt=mkBT("btn g","timer","Обновить");
   box.append(h("div","sub","Считаю…"));s.append(box,bt);
   const go=()=>loadStats(box);bt.onclick=go;go();
-  const t=setInterval(()=>{if(!document.body.contains(box))return clearInterval(t);go()},30000);
+  const t=setInterval(()=>{if(!document.body.contains(box))return clearInterval(t);if(!document.hidden)go()},300000);
 }
 
 /* ===== редактор формы: реакции и эмодзи ===== */
