@@ -1509,6 +1509,38 @@ html body #ov#ov.frmo .mdl.frm{width:100%;max-height:76dvh!important;margin:auto
 .frm .frnm{font-size:9px;line-height:12px;letter-spacing:-.03em}
 .frm .frok{flex-shrink:0;margin:8px 16px 16px;padding:12px}
 @media (max-height:600px){html body #ov#ov.frmo .mdl.frm{max-height:94dvh!important}.frm .frshow .plbl,.frm .frtag{display:none}}
+
+/* ===== посты канала: единый вид ===== */
+#msgs .mrow.chp{align-items:flex-start!important}
+#msgs .mrow.chp .msg{background:rgba(24,24,34,.92)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:20px 20px 20px 6px!important;color:#fff!important;max-width:min(86vw,calc(100vw - 72px))!important;box-sizing:border-box;box-shadow:0 8px 22px rgba(0,0,0,.35);--mu:rgba(255,255,255,.65);--tx:#fff}
+#msgs .msg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (min-width:768px){#msgs .mrow.chp .msg{max-width:min(620px,calc(100vw - var(--lw) - 90px))!important}}
+#msgs .mrow.chp.flash .msg{box-shadow:0 0 0 3px var(--a1)}
+#msgs .mrow.chp .msg :is(.tx,.meta,a){color:#fff}
+#msgs .mrow.chp .msg.skm,#msgs .mrow.chp .msg.emo1{padding:8px 12px!important}
+#msgs .mrow.chp .msg .stkimg{display:block;margin:0}
+#msgs .mrow.chp .msg .rcs .rc.mine{background:linear-gradient(160deg,rgba(167,139,250,.55),rgba(91,33,182,.45))!important;border-color:rgba(200,175,255,.85)!important;color:#fff!important}
+#msgs .mrow.chp .msg .rcs{justify-content:flex-start!important;align-self:flex-start;margin:6px 0 0}
+#msgs .mrow.chp .msg>.meta{display:flex;float:none;clear:both;position:static;justify-content:flex-end;align-items:center;gap:5px;margin:4px 0 0;padding:0;background:none;min-width:0}
+#msgs .mrow.chp .meta .chv{margin:0;gap:3px}
+#msgs .mrow.chp .meta .chv .i{width:13px;height:13px;opacity:.6}
+.chau{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.75}
+#msgs .mrow.chp .msg>.chf{display:block;align-self:stretch;clear:both;margin:8px -12px -8px!important;min-width:0;padding:0;border:0;border-top:1px solid rgba(255,255,255,.08);border-radius:0;background:none;color:#fff;overflow:hidden}
+#msgs .mrow.chp .msg.im>.chf{margin:0!important}
+#msgs .mrow.chp .msg:has(>.chf){min-width:min(260px,76vw)}
+
+/* реакции и время внутри карточки с картинкой */
+#msgs .mrow.chp .msg.im>.rcs{margin:6px 0 0!important;padding:0 12px;box-sizing:border-box;max-width:100%;flex-wrap:wrap;align-self:stretch}
+#msgs .mrow.chp .msg.im>.meta{padding:0 12px 6px!important;margin-left:0!important;margin-right:0!important}
+/* стикер в канале, как в Telegram */
+#msgs .mrow.chp.chst .msg.skm{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-width:0}
+#msgs .mrow.chp.chst .msg>.meta{width:max-content;margin:4px 0 0 auto;padding:2px 8px;border-radius:12px;background:rgba(0,0,0,.45)}
+html:not(.noblur) #msgs .mrow.chp.chst .msg>.meta{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#msgs .mrow.chp.chst .msg>.rcs{margin:4px 0 0!important}
+.stside{display:flex;flex-direction:column;gap:6px;align-self:flex-end;margin-bottom:34px}
+.stside .psh{position:relative;margin:0!important}
+.stcm small{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#8b5cf6;color:#fff;font-size:10px;line-height:16px;font-weight:700}
+.stcm small:empty{display:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mqlogo" viewBox="0 0 1062 1087"><path fill-rule="evenodd" d="M0 374L270 374L286 109L393 374L666 374L771 108L788 374L1058 373L977 0L607 0L527 243L436 0L81 0Z"/><path fill-rule="evenodd" d="M138 601L247 601L269 570L408 570L430 601L543 601L420 445L259 445ZM294 536L335 481L339 478L383 537Z"/><path fill-rule="evenodd" d="M546 512L546 532L552 549L566 566L580 576L596 584L625 593L658 599L697 602L735 625L779 644L855 613L804 601L859 592L900 576L912 568L924 555L931 542L934 528L933 509L925 491L911 476L896 466L876 457L852 450L781 441L683 442L637 448L609 455L580 468L566 478L553 493ZM648 517L652 507L659 499L677 490L713 484L766 484L799 489L819 498L827 506L830 512L831 529L827 538L819 546L802 554L765 560L715 560L685 556L667 550L652 537L648 526Z"/><path fill-rule="evenodd" d="M140 1086L447 1086L529 878L536 893L601 1086L922 1086L1061 712L807 711L752 945L670 711L392 712L308 942L254 711L1 711Z"/></symbol></svg><svg id="rxdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="rg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.45" stop-color="#ec4899"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="rg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="rg-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#fb923c"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="rg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="rg-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="rg-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="0.55" stop-color="#c026d3"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="rg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecaca"/><stop offset="0.5" stop-color="#ef4444"/><stop offset="1" stop-color="#9f1239"/></linearGradient><linearGradient id="rg-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs></svg>
 
@@ -2519,10 +2551,11 @@ function rxRow(c,m,id){
 const msgSig=m=>JSON.stringify(m,(k,v)=>k==="reactions"||k==="createdAt"?undefined:(k==="data"&&typeof v==="string"?v.length+v.slice(-40):v));
 function patchRx(c,el,m,id){
   const b=el.querySelector(".msg"),nw=rxRow(c,m,id),old=b.querySelector(":scope>.rcs");
-  const vn=b.querySelector(".chv>span");if(vn)vn.textContent=viewsOf(m);
+  const vn=b.querySelector(".chv>span:last-child");if(vn)vn.textContent=viewsOf(m);
+  const sn=el.querySelector(".stcm>small");if(sn){const n=cmCount(m);sn.textContent=n?String(n):""}
   const of=b.querySelector(":scope>.chf"),nf=of&&chFoot(c,id,m);if(nf)of.replaceWith(nf);
   if(!nw){old&&old.remove();return}
-  if(!old){b.insertBefore(nw,b.querySelector(":scope>.meta")||b.querySelector(":scope>.chf"));return}
+  if(!old){b.insertBefore(nw,el.classList.contains("chst")?null:b.querySelector(":scope>.meta")||b.querySelector(":scope>.chf"));return}
   const key=x=>x.dataset.i+"|"+x.className+"|"+x.textContent+"|"+((x.querySelector("img")||{}).src||"");
   const list=[...nw.children].map(n=>[...old.children].find(o=>key(o)===key(n))||n);
   [...old.children].forEach(x=>{if(!list.includes(x))x.remove()});
@@ -2531,7 +2564,7 @@ function patchRx(c,el,m,id){
 function buildMsg(d,m,t){
   const c=cur,id=d.id,me=m.from===uid,w=h("div","mrow"+(me?" me":"")),b=h("div","msg"+(me?" me":"")+(m.type==="image"?" im":"")+(m.type==="sticker"?" skm":""));
   b.dataset.id=id;w.append(h("i","selck"));if(c.sel&&c.sel.has(id))w.classList.add("sel");if(m.sched&&ms(m.createdAt)>Date.now()){b.classList.add("sch");b.append(mkL("clock","Запланировано на "+new Date(ms(m.createdAt)).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),"schl"))}w.dataset.t=((m.text||"")+" "+(m.file?m.file.name:"")).toLowerCase();
-  if(c.type!=="dm"&&!me){const u=cache[m.from],chn=c.type==="channel"&&!(c.data&&c.data.sign),nm=h("div","an"),nn=h("span","",chn?((c.data&&c.data.title)||"Канал"):(u?u.name:"…")),rl=chn?"":roleOf(c.data||{},m.from);nm.style.color=hue(m.from);nm.append(nn);{const bg=chn?null:bdgGroup(m.from);if(bg)nm.append(bg)}if(rl)nm.append(h("span","rl",rl));if(!u&&!chn)getUser(m.from).then(x=>nn.textContent=x.name);b.append(nm)}
+  if(c.type!=="dm"&&c.type!=="channel"&&!me){const u=cache[m.from],chn=c.type==="channel"&&!(c.data&&c.data.sign),nm=h("div","an"),nn=h("span","",chn?((c.data&&c.data.title)||"Канал"):(u?u.name:"…")),rl=chn?"":roleOf(c.data||{},m.from);nm.style.color=hue(m.from);nm.append(nn);{const bg=chn?null:bdgGroup(m.from);if(bg)nm.append(bg)}if(rl)nm.append(h("span","rl",rl));if(!u&&!chn)getUser(m.from).then(x=>nn.textContent=x.name);b.append(nm)}
   if(m.fwd)b.append(mkL("forward","Переслано от "+m.fwd,"fwdl"));if(m.fwd)b.classList.add("fwded");
   if(m.sr){const r=m.sr,q=h("button","srq"),tx=h("span","srq-t");q.type="button";
     if(r.th){const i=h("img");i.src=r.th;i.alt="";q.append(i)}
@@ -2560,9 +2593,16 @@ function buildMsg(d,m,t){
   {const rc=rxRow(c,m,id);if(rc)b.append(rc)}
   const mt=h("div","meta");if(m.fx){mt.append(mkI("sparkle","fxi"));c.fxd=c.fxd||new Set();if(!c.fxd.has(id)){c.fxd.add(id);if(Date.now()-ms(m.createdAt)<9000)setTimeout(()=>fxPlay(m.fx),250)}}if(m.ttl){b.classList.add("ttlm");mt.append(ttlLabel(m,id))}if(m.edited)mt.append(h("span","","изм."));mt.append(h("span","",tm(t)));
   if(me){const tk=h("span","tkw");tk.innerHTML=tickSvg(false);mt.append(tk);c.tk.set(id,{el:tk,t,p:d.metadata.hasPendingWrites})}
-  if(c.type==="channel"){const v=h("span","chv");v.title="Просмотры";v.append(mkI("eye"),h("span","",String(viewsOf(m))));mt.insertBefore(v,me?mt.lastChild.previousSibling:mt.lastChild)}
+  if(c.type==="channel"){const v=h("span","chv");v.title="Просмотры";v.append(mkI("eye"),h("span","",String(viewsOf(m))));mt.prepend(v);w.classList.add("chp");
+    /* автор: у постов не владельца, а при включённых подписях у всех */
+    if(m.from&&(m.from!==(c.data&&c.data.owner)||(c.data&&c.data.sign))){const u=cache[m.from],nm=h("span","chau",u?u.name:"…");if(!u)getUser(m.from).then(x=>nm.textContent=x.name);mt.prepend(nm,h("span","","•"))}}
   if(m.from!==uid&&c.type==="channel"&&!ghostOn(prof)&&!(Lx.vw2||{})[id])queueMicrotask(()=>viewObs(c).observe(b));b.append(mt);if(m.type==="image"&&!m.text){const im=b.querySelector(":scope>.pimg");if(im){const box=h("div","imw");im.before(box);box.append(im,mt)}}
-  {const ft=chFoot(c,id,m);if(ft)b.append(ft)}w.append(b);if(c.type==="channel"&&["text","image","sticker"].includes(m.type)){const sh=mkB("forward","psh","Переслать");sh.onclick=e=>{e.stopPropagation();fwd(m)};const line=h("div","pline");b.replaceWith(line);line.append(b,sh)}if(c.trs&&c.trs.has(id))queueMicrotask(()=>translateMsg(id,m,true));if(c.trs&&c.trs.has("t"+id))queueMicrotask(()=>transcribeMsg(c.cid,m,id,true));return w;
+  const stk=c.type==="channel"&&m.type==="sticker";
+  {const ft=!stk&&chFoot(c,id,m);if(ft)b.append(ft)}w.append(b);if(c.type==="channel"&&["text","image","sticker"].includes(m.type)){const sh=mkB("forward","psh","Переслать");sh.onclick=e=>{e.stopPropagation();fwd(m)};const line=h("div","pline");b.replaceWith(line);
+    if(!stk)line.append(b,sh);
+    else{w.classList.add("chst");const side=h("div","stside"),rc=b.querySelector(":scope>.rcs");if(rc)b.append(rc);
+      if(c.data&&c.data.cm!==false){const n=cmCount(m),cb=mkB("chat","psh stcm","Комментарии");cb.append(h("small","",n?String(n):""));cb.onclick=e=>{e.stopPropagation();openComments(id)};side.append(cb)}
+      side.append(sh);line.append(b,side)}}if(c.trs&&c.trs.has(id))queueMicrotask(()=>translateMsg(id,m,true));if(c.trs&&c.trs.has("t"+id))queueMicrotask(()=>transcribeMsg(c.cid,m,id,true));return w;
 }
 async function getBlobUrl(cid,f,prog){
   if(urls.has(f.id))return urls.get(f.id);
