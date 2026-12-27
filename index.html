@@ -683,6 +683,23 @@ html.noblur #cx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb
 .avw.fr-gold::before{background:conic-gradient(#fef9c3,#fbbf24,#b45309,#fde68a,#f59e0b,#fef9c3)}
 .avw.fr-sakura::before{animation-duration:18s;background:radial-gradient(circle 2.7px at 50% 5%,#fff 96%,transparent),radial-gradient(circle 2.7px at 88% 27%,#fff 96%,transparent),radial-gradient(circle 2.7px at 88% 73%,#fff 96%,transparent),radial-gradient(circle 2.7px at 50% 95%,#fff 96%,transparent),radial-gradient(circle 2.7px at 12% 73%,#fff 96%,transparent),radial-gradient(circle 2.7px at 12% 27%,#fff 96%,transparent),conic-gradient(from 0deg,#fbcfe8,#f472b6,#fff1f7,#f9a8d4,#ec4899,#fbcfe8)}
 .avw.fr-cosmos::before{animation-direction:reverse;background:conic-gradient(#312e81,#7c3aed,#0ea5e9,#312e81,#c026d3,#312e81)}
+/* --- новые рамки --- */
+.avw.fr-sunset{--frg:rgba(251,146,60,.55)}
+.avw.fr-sunset::before{background:conic-gradient(from 45deg,#fde047,#fb923c,#f43f5e,#ec4899,#fb923c,#fde047)}
+.avw.fr-mint{--frg:rgba(45,212,191,.5)}
+.avw.fr-mint::before{background:conic-gradient(from 90deg,#a7f3d0,#2dd4bf,#06b6d4,#2dd4bf,#a7f3d0)}
+.avw.fr-ember{--frg:rgba(239,68,68,.6)}
+.avw.fr-ember::before{background:conic-gradient(from 180deg,#fde047,#fb923c,#ef4444,#991b1b,#ef4444,#fb923c,#fde047)}
+.avw.fr-rainbow{--frg:rgba(168,85,247,.5)}
+.avw.fr-rainbow::before{background:conic-gradient(from 0deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#3b82f6,#a855f7,#ec4899,#ef4444)}
+.avw.fr-matrix{--frg:rgba(34,197,94,.6)}
+.avw.fr-matrix::before{background:conic-gradient(from 270deg,#052e16,#22c55e,#86efac,#22c55e,#052e16)}
+.avw.fr-lavender{--frg:rgba(192,132,252,.5)}
+.avw.fr-lavender::before{background:conic-gradient(from 135deg,#f5d0fe,#c084fc,#a855f7,#c084fc,#f5d0fe)}
+.avw.fr-cyber{--frg:rgba(236,72,153,.55)}
+.avw.fr-cyber::before{background:conic-gradient(from 0deg,#ec4899,#3b82f6,#06b6d4,#ec4899)}
+.avw.fr-rosegold{--frg:rgba(251,113,133,.45)}
+.avw.fr-rosegold::before{background:conic-gradient(from 60deg,#fef3c7,#fda4af,#fb7185,#fda4af,#fef3c7)}
 @keyframes fr_spin{to{transform:rotate(360deg)}}
 /* эксклюзивные темы MAQW+ */
 .noanim body::after{animation:none!important}
@@ -2952,7 +2969,11 @@ async function giveCoo(tid,on){
     toast(on?"Статус COO выдан":"Статус COO снят");drawList();if(cur&&cur.data)head();renderProfile();return true;
   }catch(e){toast("Ошибка: "+(e.code||e.message));return false}
 }
-const FRAMES={neon:"Неон",aurora:"Аврора",flame:"Пламя",ice:"Лёд",gold:"Золото",sakura:"Сакура",cosmos:"Космос"};
+const FRAMES={
+  neon:"Неон",aurora:"Аврора",flame:"Пламя",ice:"Лёд",gold:"Золото",sakura:"Сакура",cosmos:"Космос",
+  sunset:"Закат",mint:"Мята",ember:"Угли",rainbow:"Радуга",
+  matrix:"Матрица",lavender:"Лаванда",cyber:"Киберпанк",rosegold:"Розовое золото"
+};
 let BAN={};
 const ROSE=(()=>{const p=(r,i)=>{const a=i*Math.PI/12;return(12+r*Math.cos(a)).toFixed(2)+" "+(12+r*Math.sin(a)).toFixed(2)};let d="M"+p(9.6,0);for(let i=1;i<=23;i+=2)d+="Q"+p(12.4,i)+" "+p(9.6,i+1);return'<svg viewBox="0 0 24 24"><path fill="#2aabee" d="'+d+'Z"/><path d="M7.4 12.3l3.1 3.1 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'})();
 function chTick(id){if(VER[id]!=="ch")return"";const e=h("span","chtick");e.innerHTML=ROSE;e.title="Подтверждённый канал";return e}
