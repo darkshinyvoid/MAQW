@@ -1471,6 +1471,44 @@ html:not([data-theme=light]):not([data-theme=paper]) #pcempty{background:radial-
 #chead,#mf{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 36px rgba(0,0,0,.38)!important}
 }
 #nav::before{will-change:transform}
+
+/* ===== окно «Рамка аватара» ===== */
+html body #ov#ov.frmo{background:rgba(0,0,0,.72)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+html body #ov#ov.frmo .mdl.frm{background:rgba(14,14,20,.94)!important;-webkit-backdrop-filter:blur(28px) saturate(180%)!important;backdrop-filter:blur(28px) saturate(180%)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4f2ff;--tx:#f4f2ff;--mu:#aaa6c0;box-sizing:border-box;width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;gap:12px}
+.frm>*{flex:none}.frm>h3{text-align:center}
+.frshow{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(60% 55% at 50% 24%,var(--glow,transparent),transparent 75%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01))}
+.frshow>.avw{margin:6px 0;box-shadow:0 0 34px var(--glow);border-radius:50%}
+.frshow h3.nm{margin:0;max-width:100%;justify-content:center}
+.frtag{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.75em;line-height:18px;padding:3px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.frgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:2px}
+.frm .frc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:92px;min-width:0;padding:10px 4px;box-sizing:border-box;border-radius:16px!important;border:1px solid transparent;background:rgba(255,255,255,.03);color:inherit;font:inherit;transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .25s,border-color .25s}
+.frm .frc.on{border-color:rgba(168,130,255,.7);background:rgba(139,92,246,.14);transform:scale(1.04)}
+.frm .frc:active{transform:scale(.96)}
+.fric{position:relative;display:grid;place-items:center;height:48px}
+.frnm{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;line-height:14px;letter-spacing:-.02em;text-align:center}
+.frlk{position:absolute;right:-6px;bottom:-4px;z-index:3;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,16,.9);border:1px solid rgba(255,255,255,.3)}.frlk .i{width:11px!important;height:11px!important}
+.frsec{font-weight:700;font-size:.9em;background:linear-gradient(90deg,#fff,#c4b5fd,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.frm .frok{flex:none;padding:13px;border:0;border-radius:18px;font:inherit;font-weight:700;color:#12101c;background:linear-gradient(180deg,#fff,#d9d6ea);box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(139,92,246,.35);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.frm .frok:active{transform:scale(.97)}
+
+/* компактная «Рамка аватара»: прокручивается только список */
+html body #ov#ov.frmo{display:flex;align-items:center!important;justify-content:center!important;padding:12px!important}
+html body #ov#ov.frmo>.box{width:min(92vw,400px)!important;max-width:none!important;max-height:none!important;margin:auto;padding:0;overflow:visible}
+html body #ov#ov.frmo .mdl.frm{width:100%;max-height:76dvh!important;margin:auto;padding:0!important;border-radius:26px!important;overflow:hidden!important;display:flex;flex-direction:column;gap:0}
+.frm>h3{flex-shrink:0;margin:0;padding:16px 18px 10px;line-height:1.25}
+.frm .frshow{flex-shrink:0;margin:0 16px 8px;padding:12px;gap:5px}
+.frm .frshow>.avw{margin:5px 0}
+.frm .frshow h3.nm{font-size:1em;line-height:22px}
+.frm .frshow .plbl{margin:0}
+.frm .frtag{line-height:16px;padding:2px 10px;font-size:.7em}
+.frm .frsc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 12px}
+.frm .frgrid{gap:4px}
+.frm .frsec{margin:10px 0 6px}
+.frm .frc{height:74px;gap:5px;padding:6px 0}
+.frm .fric{height:46px}
+.frm .frnm{font-size:9px;line-height:12px;letter-spacing:-.03em}
+.frm .frok{flex-shrink:0;margin:8px 16px 16px;padding:12px}
+@media (max-height:600px){html body #ov#ov.frmo .mdl.frm{max-height:94dvh!important}.frm .frshow .plbl,.frm .frtag{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mqlogo" viewBox="0 0 1062 1087"><path fill-rule="evenodd" d="M0 374L270 374L286 109L393 374L666 374L771 108L788 374L1058 373L977 0L607 0L527 243L436 0L81 0Z"/><path fill-rule="evenodd" d="M138 601L247 601L269 570L408 570L430 601L543 601L420 445L259 445ZM294 536L335 481L339 478L383 537Z"/><path fill-rule="evenodd" d="M546 512L546 532L552 549L566 566L580 576L596 584L625 593L658 599L697 602L735 625L779 644L855 613L804 601L859 592L900 576L912 568L924 555L931 542L934 528L933 509L925 491L911 476L896 466L876 457L852 450L781 441L683 442L637 448L609 455L580 468L566 478L553 493ZM648 517L652 507L659 499L677 490L713 484L766 484L799 489L819 498L827 506L830 512L831 529L827 538L819 546L802 554L765 560L715 560L685 556L667 550L652 537L648 526Z"/><path fill-rule="evenodd" d="M140 1086L447 1086L529 878L536 893L601 1086L922 1086L1061 712L807 711L752 945L670 711L392 712L308 942L254 711L1 711Z"/></symbol></svg><svg id="rxdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="rg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.45" stop-color="#ec4899"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="rg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="rg-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#fb923c"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="rg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="rg-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="rg-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="0.55" stop-color="#c026d3"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="rg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecaca"/><stop offset="0.5" stop-color="#ef4444"/><stop offset="1" stop-color="#9f1239"/></linearGradient><linearGradient id="rg-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs></svg>
 
@@ -3042,34 +3080,37 @@ async function uStyle(key,val){
 }
 function openStyle(){
   closeOv();
-  const b=h("div","glass mdl col");b.append(h("h3","","Рамка аватара"));
-  const pv=h("div","stpv");pv.append(av(prof,88),nmEl(prof,"b"));b.append(pv);
-  const on=plusOn(uid);
-  const g=h("div","stg2");
+  const b=h("div","glass mdl col frm");b.append(h("h3","","Рамка аватара"));
+  const on=plusOn(uid),show=h("div","frshow"),big=av(prof,68),tag=h("div","frtag"),cells=new Map();
+  show.append(big,nmEl(prof,"h3"));const pl=plusLbl(uid);if(pl)show.append(pl);show.append(tag);b.append(show);
+  /* меняются только классы и подпись: окно не пересоздаётся и не прыгает */
+  const paint=id=>{
+    big.classList.remove(...[...big.classList].filter(c=>c==="fr"||c.startsWith("fr-")));
+    if(id)big.classList.add("fr","fr-"+id);
+    show.style.setProperty("--glow",(id&&getComputedStyle(big).getPropertyValue("--frg").trim())||"rgba(139,92,246,.25)");
+    tag.textContent=!id?"Без рамки":"Рамка: "+(FRAMES[id]||FRAMES_PLUS[id]||id)+(FRAMES_PLUS[id]?" • Эксклюзив MAQW+":"");
+    cells.forEach((c,k)=>{c.classList.toggle("on",k===id);c.setAttribute("aria-pressed",k===id)});
+  };
+  let want=prof.frame||"",queue=Promise.resolve();
   const cell=(id,label,plus)=>{
-    const c=h("div","stc"+((prof.frame||"")===id?" on":""));
-    const w=h("div","stic");
-    w.append(av({...prof,frame:id||undefined,u:undefined},48));
-    c.append(w,h("span","",label));
-    if(plus){
-      if(!on){const l=h("span","tlk");l.innerHTML=SV("lock");c.append(l);c.style.opacity=".72"}
-      c.onclick=()=>{
-        if(!on)return plusModal("Эксклюзивные рамки");
-        uStyle("frame",id||null).then(ok=>{if(ok)openStyle()});
-      };
-    } else {
-      c.onclick=async()=>{if(await uStyle("frame",id||null))openStyle()};
-    }
+    const c=h("button","frc");c.type="button";c.title=label;
+    const w=h("div","fric");w.append(av({...prof,frame:id||undefined,u:undefined},42));
+    if(plus&&!on){const l=h("span","frlk");l.innerHTML=SV("lock");w.append(l)}
+    c.append(w,h("span","frnm",label));cells.set(id,c);
+    c.onclick=()=>{
+      if(plus&&!on)return plusModal("Эксклюзивные рамки");
+      want=id;paint(id);
+      /* сохраняем по очереди, чтобы быстрые нажатия не перепутались */
+      queue=queue.then(async()=>{if(id!==want)return;if(!await uStyle("frame",id||null)&&id===want){want=prof.frame||"";paint(want)}});
+    };
     return c;
   };
-  g.append(cell("","Без рамки",false));
+  const g=h("div","frgrid");g.append(cell("","Без рамки",false));
   Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k],false)));
-  b.append(g);
-  b.append(h("div","sub lbl","Эксклюзив MAQW+"));
-  const g2=h("div","stg2");
-  Object.keys(FRAMES_PLUS).forEach(k=>g2.append(cell(k,FRAMES_PLUS[k],true)));
-  b.append(g2);
-  const ok=h("button","btn","Готово");ok.onclick=closeOv;b.append(ok);ov(b);
+  const g2=h("div","frgrid");Object.keys(FRAMES_PLUS).forEach(k=>g2.append(cell(k,FRAMES_PLUS[k],true)));
+  const ok=h("button","frok","Готово");ok.type="button";ok.onclick=closeOv;
+  const sc=h("div","frsc");sc.append(g,h("div","frsec","✦ Эксклюзив MAQW+"),g2);b.append(sc,ok);
+  ov(b,"frmo");paint(want);
 }
 
 /* ===== владелец: выдача галочек ===== */
