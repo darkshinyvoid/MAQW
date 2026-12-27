@@ -1320,6 +1320,24 @@ html[data-theme=light] .tk.rd,html[data-theme=paper] .tk.rd{color:#0284c7}
 #chatv>#tyb{align-self:flex-start;margin-left:calc((100% - min(820px,100% - 24px))/2 + 10px);margin-right:auto}
 #recbar{margin-bottom:10px;border-radius:24px}
 }
+
+.gm{position:fixed;inset:0;overflow:auto;color:var(--tx);padding:calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));background:radial-gradient(circle at 12% 4%,var(--g1),transparent 48%),radial-gradient(circle at 100% 55%,var(--g2),transparent 46%),radial-gradient(circle at 20% 100%,var(--g3),transparent 50%),var(--bg0)}
+.gm>div{max-width:480px;margin:auto;display:flex;flex-direction:column;gap:12px}
+.gc,.gm button,.gm input{border:1px solid var(--bd);background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 45%,rgba(255,255,255,.07)),var(--lq);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06),0 10px 28px rgba(0,0,0,.22);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);color:var(--tx)}
+.gc{border-radius:26px;padding:18px;text-align:center}
+.gm button,.gc button,.gm input{font:inherit;border-radius:18px;padding:11px 16px}
+.gm button:active{transform:scale(.95)}
+.gm .go,.gc .go{background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 55%),linear-gradient(135deg,var(--a1),var(--a2) 60%,var(--a3));color:#fff;border-color:rgba(255,255,255,.28)}
+.gr{display:flex;gap:8px;align-items:center;justify-content:space-between}.gr>.f{flex:1}
+.gg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gm .gg button{aspect-ratio:1;font-size:52px;font-weight:200;padding:0}
+.gg .X{text-shadow:0 0 18px var(--a1),0 0 4px var(--a2)}.gg .O{text-shadow:0 0 18px var(--a3),0 0 4px var(--a3)}
+.gg .n{animation:gpop .35s cubic-bezier(.2,1.6,.4,1)}.gm .gg .w{border-color:var(--a1);box-shadow:inset 0 0 18px var(--g1),0 0 22px var(--a2)}
+.gpv{width:130px;margin:8px auto;gap:6px}.gpv span{background:var(--inp);border:1px solid var(--bd);border-radius:12px;aspect-ratio:1;display:grid;place-items:center;font-size:22px}
+.gpl{animation:gpl 1.2s infinite alternate}@keyframes gpl{to{opacity:.3}}@keyframes gpop{from{transform:scale(.2);opacity:0}}
+.gf{position:fixed;top:-10px;width:8px;height:14px;animation:gfall 3s linear forwards;pointer-events:none}@keyframes gfall{to{transform:translateY(105vh) rotate(700deg)}}
+.gbi{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;flex:none;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent 50%),linear-gradient(140deg,var(--a1),var(--a2) 55%,var(--a3));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px var(--g1)}
+.gbi svg{width:36px;height:36px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mqlogo" viewBox="0 0 1062 1087"><path fill-rule="evenodd" d="M0 374L270 374L286 109L393 374L666 374L771 108L788 374L1058 373L977 0L607 0L527 243L436 0L81 0Z"/><path fill-rule="evenodd" d="M138 601L247 601L269 570L408 570L430 601L543 601L420 445L259 445ZM294 536L335 481L339 478L383 537Z"/><path fill-rule="evenodd" d="M546 512L546 532L552 549L566 566L580 576L596 584L625 593L658 599L697 602L735 625L779 644L855 613L804 601L859 592L900 576L912 568L924 555L931 542L934 528L933 509L925 491L911 476L896 466L876 457L852 450L781 441L683 442L637 448L609 455L580 468L566 478L553 493ZM648 517L652 507L659 499L677 490L713 484L766 484L799 489L819 498L827 506L830 512L831 529L827 538L819 546L802 554L765 560L715 560L685 556L667 550L652 537L648 526Z"/><path fill-rule="evenodd" d="M140 1086L447 1086L529 878L536 893L601 1086L922 1086L1061 712L807 711L752 945L670 711L392 712L308 942L254 711L1 711Z"/></symbol></svg><svg id="rxdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs><linearGradient id="rg-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcfe8"/><stop offset="0.45" stop-color="#ec4899"/><stop offset="1" stop-color="#7e22ce"/></linearGradient><linearGradient id="rg-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="rg-fire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="0.5" stop-color="#fb923c"/><stop offset="1" stop-color="#db2777"/></linearGradient><linearGradient id="rg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef9c3"/><stop offset="0.5" stop-color="#fbbf24"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="rg-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cffafe"/><stop offset="0.5" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient><linearGradient id="rg-face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0fe"/><stop offset="0.55" stop-color="#c026d3"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="rg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fecaca"/><stop offset="0.5" stop-color="#ef4444"/><stop offset="1" stop-color="#9f1239"/></linearGradient><linearGradient id="rg-ghost" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd6fe"/></linearGradient></defs></svg>
 
@@ -1373,7 +1391,7 @@ html[data-theme=light] .tk.rd,html[data-theme=paper] .tk.rd{color:#0284c7}
   <div id="v-chats" class="view">
     <div id="stbar" class="stbar"></div>
     <input id="cs" class="in" placeholder="Поиск чатов" autocomplete="off">
-  <div id="chips"><button data-f="all" class="on">Все</button><button data-f="dm">Личные</button><button data-f="channel">Каналы</button><button data-f="group">Группы</button><button data-f="arch" id="fArch" style="display:none">Архив</button></div>
+  <div id="chips"><button data-f="all" class="on">Все</button><button data-f="dm">Личные</button><button data-f="channel">Каналы</button><button data-f="group">Группы</button><button data-f="bot">Боты</button><button data-f="arch" id="fArch" style="display:none">Архив</button></div>
     <div id="chatlist"></div></div>
   <div id="v-contacts" class="view"><h2>Контакты</h2>
     <input id="q" class="in" placeholder="Найти @юзернейм, группу или канал" autocapitalize="none" autocomplete="off" style="margin-bottom:12px">
@@ -1458,7 +1476,7 @@ el.addEventListener("paste",e=>{const d=e.clipboardData;if(!d||d.files.length)re
 window.__mq=1;
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence,sendEmailVerification,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail,deleteUser,EmailAuthProvider,reauthenticateWithCredential} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,addDoc,query,where,orderBy,limit,limitToLast,onSnapshot,serverTimestamp,runTransaction,arrayUnion,arrayRemove,increment,deleteField,writeBatch,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,getDocFromCache,terminate,clearIndexedDbPersistence,getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,addDoc,query,where,orderBy,limit,limitToLast,onSnapshot,serverTimestamp,runTransaction,arrayUnion,arrayRemove,increment,deleteField,writeBatch,getCountFromServer} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const FBCFG=({
   apiKey:"AIzaSyDv4xZrK2vNGjad9bjnDqoL_H4ewDzpEKc",
@@ -1472,7 +1490,9 @@ const SLOT=(()=>{try{const n=+localStorage.getItem("maqw_slot");return n>=0&&n<3
 /* режим «Добавить аккаунт»: пока пользователь не отправил форму, старую сессию в этом слоте не подхватываем */
 let isAddingAccount=(()=>{try{return localStorage.getItem("maqw_adding")===String(SLOT)}catch{return false}})();
 const app=SLOT?initializeApp(FBCFG,"acc"+SLOT):initializeApp(FBCFG);
-const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence]}),db=getFirestore(app);
+const auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence,browserSessionPersistence]}),db=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){console.warn("Кэш Firestore недоступен",e);return getFirestore(app)}})();
+let unOwner=null,owT=0,cmUnsub=null;
+const stopComments=()=>{if(cmUnsub){cmUnsub();cmUnsub=null}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
 
 /* ================= утилиты ================= */
@@ -1862,7 +1882,9 @@ async function doLogout(){
   if(!await uiConfirm("Выйти из аккаунта @"+prof.username+"?",{danger:1,ok:"Выйти"}))return;
   const cs=SLOT;setAccs(accs().filter(a=>a.slot!==cs));rawDel("maqw_prev");rawDel("maqw_adding");
   try{await signOut(auth)}catch{}
-  const o=accs()[0];if(o){rawSet("maqw_slot",String(o.slot));location.reload()}
+  try{localStorage.removeItem("maqw_ut"+SLOT);localStorage.removeItem("maqw_st"+SLOT)}catch{}
+  try{await terminate(db);await clearIndexedDbPersistence(db)}catch{}
+  const o=accs()[0];if(o)rawSet("maqw_slot",String(o.slot));location.reload();
 }
 function showBack(){
   let p=null;try{p=localStorage.getItem("maqw_prev")}catch{}
@@ -1873,6 +1895,7 @@ function showBack(){
 
 /* ===== смена юзернейма ===== */
 async function changeUsername(nu){
+  if(nu==="gamesbot")throw new Error("taken");
   const old=prof.username;
   await runTransaction(db,async t=>{
     const r=doc(db,"usernames",nu);
@@ -1887,11 +1910,23 @@ async function changeUsername(nu){
 const dmId=o=>[uid,o].sort().join("_");
 const SELF=()=>({...prof,frame:undefined,verified:undefined,name:"Избранное",icon:"bookmark",self:true});
 
+const USER_TTL=600000,uBusy={};let UT=null;
 async function getUser(id,age=Infinity){
   if(id===uid&&prof)return prof;
+  if(age>0)age=Math.max(age,USER_TTL);
   const c=cache[id];if(c&&Date.now()-c._t<age)return c;
-  let u;try{const s=await getDoc(doc(db,"users",id));u=s.exists()?{id,...s.data()}:{id,name:"Удалённый",username:"deleted"}}catch{u=c||{id,name:"Пользователь",username:"user"}}
-  u._t=Date.now();return cache[id]=u}
+  if(uBusy[id])return uBusy[id];
+  return uBusy[id]=(async()=>{
+    UT=UT||LS.g("maqw_ut"+SLOT,{});
+    const r=doc(db,"users",id);let s=null,t=Date.now(),u;
+    try{
+      if(age>0&&t-(UT[id]||0)<age){try{s=await getDocFromCache(r);t=UT[id]||0}catch{}}
+      if(!s){s=await getDoc(r);if(!s.metadata.fromCache){UT[id]=t;LS.s("maqw_ut"+SLOT,UT)}}
+      u=s.exists()?{id,...s.data()}:{id,name:"Удалённый",username:"deleted"};
+    }catch{u=c||{id,name:"Пользователь",username:"user"}}
+    u._t=t;return cache[id]=u;
+  })().finally(()=>delete uBusy[id]);
+}
 async function ent(c){
   if(c.type==="dm"){const o=(c.members||[]).find(x=>x!==uid)||uid;if(o===uid)return{name:"Избранное",icon:"bookmark",dm:1,self:1,id:o,u:SELF()};const u=await getUser(o,60000);return{name:u.name,avatar:u.avatar,dm:1,id:o,u}}
   return{name:c.title||"Без названия",avatar:c.avatar||"",id:c.id,icon:c.avatar?"":(c.type==="channel"?"megaphone":"users")}}
@@ -1899,8 +1934,8 @@ function av(x,s=48,dot){const w=h("div","avw"),e=h("div","av");w.style.width=w.s
 function urow(u,sub){const r=h("div","row glass");r.append(av(u,50,true));const m=h("div","grow");m.append(nmEl(u,"b"),h("div","sub",sub));r.append(m);return r}
 
 /* ================= оверлеи ================= */
-function ov(node,kind){const o=E("ov");o.className=kind||"";o.firstChild.replaceChildren(node);o.style.display="flex"}
-function closeOv(){closeCx();if(dlgRes){const f=dlgRes;dlgRes=null;f()}const o=E("ov");o.style.display="none";o.firstChild.replaceChildren()}
+function ov(node,kind){stopComments();const o=E("ov");o.className=kind||"";o.firstChild.replaceChildren(node);o.style.display="flex"}
+function closeOv(){stopComments();closeCx();if(dlgRes){const f=dlgRes;dlgRes=null;f()}const o=E("ov");o.style.display="none";o.firstChild.replaceChildren()}
 E("ov").onclick=e=>{if(e.target===E("ov"))closeOv()};
 const pcw=()=>matchMedia("(min-width:768px)").matches,pcm=()=>matchMedia("(min-width:768px) and (pointer:fine)").matches;
 let rclick={x:0,y:0,t:0};
@@ -1954,6 +1989,7 @@ E("sw").onclick=()=>setMode(mode==="reg"?"login":"reg");
 async function reg(em,pw){
   const un=E("un").value.trim().replace(/^@/,"").toLowerCase(),nm=E("nm").value.trim();
   if(!/^[a-z0-9_]{3,20}$/.test(un))throw"Юзернейм: 3–20 символов, латиница, цифры и _";
+  if(un==="gamesbot")throw"Юзернейм @gamesbot занят ботом";
   registering=true;let c;
   try{c=await createUserWithEmailAndPassword(auth,em,pw)}catch(e){registering=false;throw e}
   try{
@@ -1976,7 +2012,7 @@ E("authf").onsubmit=async ev=>{ev.preventDefault();
   catch(e){aerr(typeof e==="string"?e:AE[e.code]||e.code||e.message)}
   E("go").disabled=false;
 };
-function teardown(){unChats&&unChats();unChats=null;cur&&closeChat();clearInterval(hb);chats.clear();listData=[];Object.keys(cache).forEach(k=>delete cache[k]);uid="";prof=null;initial=true;deep=false;document.title="MAQW";E("app").style.display="none";E("chatv").style.display="none";closeOv();closePage();clearInterval(vt);E("ver").style.display="none";hideSplash();E("auth").style.display="flex";showBack()}
+function teardown(){gClose();unChats&&unChats();unChats=null;unOwner&&unOwner();unOwner=null;owT=0;stopComments();stLast=0;cur&&closeChat();clearInterval(hb);chats.clear();listData=[];Object.keys(cache).forEach(k=>delete cache[k]);uid="";prof=null;initial=true;deep=false;document.title="MAQW";E("app").style.display="none";E("chatv").style.display="none";closeOv();closePage();clearInterval(vt);E("ver").style.display="none";hideSplash();E("auth").style.display="flex";showBack()}
 onAuthStateChanged(auth,u=>{if(registering)return;if(isAddingAccount&&u){signOut(auth).catch(()=>teardown());return}if(u)boot(u);else teardown()});
 const NEWFROM=new Date("2026-10-27T00:00:00+03:00").getTime();
 const needVer=u=>!u.emailVerified&&new Date(u.metadata.creationTime).getTime()>=NEWFROM;
@@ -2003,7 +2039,7 @@ async function boot(u){
   E("auth").style.display="none";hideSplash();E("ver").style.display="none";E("app").style.display="block";
   renderProfile();renderContacts();buildSettings();listenChats();tab("chats");
   clearInterval(hb);hb=setInterval(()=>{beat();if(E("v-chats").classList.contains("on"))drawList()},45000);beat();
-  if(!deep){deep=true;{const mm=location.hash.match(/^#m=([A-Za-z0-9_]+)\.([A-Za-z0-9]+)/);if(mm)setTimeout(()=>openMsgLink(mm[1],mm[2]),700)}const m=location.hash.match(/^#u=([a-z0-9_]+)/);if(m){try{const r=await getDoc(doc(db,"usernames",m[1]));if(r.exists())openProfile(r.data().uid)}catch{}}const g=location.hash.match(/^#g=([a-z0-9_]+)/);if(g){try{const r=await getDoc(doc(db,"handles",g[1]));if(r.exists()&&r.data().cid)joinOrOpen(r.data().cid)}catch{}}}
+  if(!deep){deep=true;const gq=new URLSearchParams(location.search).get("game");const gs=gq||localStorage.getItem("maqw_game_"+u.uid);if(gs){history.replaceState(history.state,"",location.pathname+location.hash);setTimeout(()=>gJoin(gs),300)}{const mm=location.hash.match(/^#m=([A-Za-z0-9_]+)\.([A-Za-z0-9]+)/);if(mm)setTimeout(()=>openMsgLink(mm[1],mm[2]),700)}const m=location.hash.match(/^#u=([a-z0-9_]+)/);if(m){try{const r=await getDoc(doc(db,"usernames",m[1]));if(r.exists())openProfile(r.data().uid)}catch{}}const g=location.hash.match(/^#g=([a-z0-9_]+)/);if(g){try{const r=await getDoc(doc(db,"handles",g[1]));if(r.exists()&&r.data().cid)joinOrOpen(r.data().cid)}catch{}}}
 }
 function beat(){if(!uid||!prof||prof.hideSeen||document.hidden)return;updateDoc(doc(db,"users",uid),{lastSeen:serverTimestamp()}).catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{beat();markRead()});
@@ -2026,27 +2062,30 @@ E("cs").oninput=async()=>{const q=E("cs").value.trim();if(/^\d{4}$/.test(q)&&pin
 
 /* ================= список чатов ================= */
 function previewOf(m){
-  const t=m.type;if(t==="sticker")return "Стикер";if(t==="poll")return "Опрос: "+(m.q||"");if(t==="stickerpack")return "Набор стикеров: "+(m.name||"");if(t==="vcircle")return "Видеосообщение";if(t==="geo")return "Геопозиция";
+  const t=m.type;if(t==="gameinv")return "Вызов в Games";if(t==="sticker")return "Стикер";if(t==="poll")return "Опрос: "+(m.q||"");if(t==="stickerpack")return "Набор стикеров: "+(m.name||"");if(t==="vcircle")return "Видеосообщение";if(t==="geo")return "Геопозиция";
   if(t==="image"||t==="video"||t==="voice"||t==="audio"||t==="file"){
     const l=t==="image"?(m.gif?"GIF":"Фото"):t==="video"?"Видео":t==="voice"?"Голосовое сообщение":t==="audio"?"Музыка":"Файл";
     if(m.text)return l+": "+fmtStrip(m.text);
     return t==="audio"||t==="file"?((m.file&&m.file.name)||(t==="audio"?"Аудио":"Файл")):l}
   return fmtStrip(m.text||"")}
+let chatsUid="",bootT=0;
 function listenChats(){
-  unChats&&unChats();
-  unChats=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{
+  if(unChats&&chatsUid===uid)return;
+  unChats&&unChats();chatsUid=uid;bootT=Date.now();
+  unChats=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),{includeMetadataChanges:true},async s=>{
     chats.clear();s.docs.forEach(d=>{const x={id:d.id,...d.data({serverTimestamps:"estimate"})};if(!x.type)x.type="dm";chats.set(d.id,x)});
-    notify(s);notifyFr(s);syncFriends();updReqBadge();
+    notify(s);notifyFr(s);if(!s.metadata.fromCache)syncFriends();updReqBadge();
+    if(!s.docChanges().length&&listData.length)return;
     const seq=++lcSeq,ld=await Promise.all([...chats.values()].filter(c=>!c.story).map(async c=>({c,e:await ent(c)})));
     if(seq!==lcSeq)return;listData=ld;
     drawList();renderReqs();if(cur&&cur.type==="dm"){cur.acT=0;bars()}
-  },e=>E("chatlist").textContent="Ошибка: "+e.code);
+  },e=>{unChats=null;E("chatlist").textContent="Ошибка: "+e.code});
 }
 function notify(s){
   s.docChanges().forEach(x=>{
     if(x.type==="removed")return;
     const c=x.doc.data({serverTimestamps:"estimate"}),t=ms(c.lastAt),prev=seenAt[x.doc.id];seenAt[x.doc.id]=t;
-    if(initial||(prev!=null&&t<=prev))return;
+    if(initial||t<bootT-60000||(prev!=null&&t<=prev))return;
     if(c.lastFrom===uid||x.doc.metadata.hasPendingWrites||!c.last||(c.blk&&c.blk[uid]))return;
     if(c.story||isMuted(x.doc.id)||isHid(x.doc.id))return;
     if(cur&&cur.cid===x.doc.id&&!document.hidden)return;
@@ -2122,9 +2161,10 @@ function chatMenu(c,e){
 const tgt=c=>({cid:c.cid,type:c.type,members:c.type==="dm"?[...new Set([uid,c.ou])].sort():((c.data&&c.data.members)||[uid])});
 async function openChat(cid,ou){
   closeOv();
+  if(cur&&cur.cid===cid&&E("chatv").style.display==="flex")return;
   if(cur)leaveChat();
   const d=chats.get(cid)||null,type=d?d.type:"dm";
-  cur={cid,ou:type==="dm"?(ou||(d&&d.members.find(x=>x!==uid))||uid):null,type,data:d,lim:80,els:new Map(),tk:new Map(),docs:[],reply:null,edit:null,first:true,fu:(d&&d.unread&&d.unread[uid])||0,lt:0,newCnt:0,keep:0};
+  cur={cid,ou:type==="dm"?(ou||(d&&d.members.find(x=>x!==uid))||uid):null,type,data:d,lim:35,els:new Map(),tk:new Map(),docs:[],reply:null,edit:null,first:true,fu:(d&&d.unread&&d.unread[uid])||0,lt:0,newCnt:0,keep:0};
   const c=cur;c.t0=Date.now();c.rxp=new Map();
   if(history.state&&history.state.chat)history.replaceState({chat:1},"");else history.pushState({chat:1},"");
   E("msgs").replaceChildren();E("chatv").style.display="flex";E("sq").value="";E("sbar").style.display="none";E("emo").style.display="none";E("tobtm").style.display="none";
@@ -2132,23 +2172,29 @@ async function openChat(cid,ou){
   try{
     if(c.type==="dm"){
       let s0=null;
-      try{s0=await getDoc(CH(cid))}catch(e){if(e.code!=="permission-denied")throw e}
+      if(!d)try{s0=await getDoc(CH(cid))}catch(e){if(e.code!=="permission-denied")throw e}
       if(cur!==c)return;
-      if(s0&&s0.exists())c.data={id:cid,...s0.data()};
+      if(d){}
+      else if(s0&&s0.exists())c.data={id:cid,...s0.data()};
       else await setDoc(CH(cid),{type:"dm",members:[...new Set([uid,c.ou])].sort()},{merge:true});
       if(cur!==c)return;
-      if(c.ou!==uid){c.user=await getUser(c.ou,0);if(cur!==c)return;c.unUser=onSnapshot(doc(db,"users",c.ou),s=>{if(s.exists()){cache[c.ou]={id:c.ou,...s.data(),_t:Date.now()};c.user=cache[c.ou];head()}},()=>{})}
+      if(c.ou!==uid){c.user=cache[c.ou];subUser(c)}
       head();
     }
   }catch(e){if(cur!==c)return;toast("Ошибка: "+(e.code||e.message))}
   if(cur!==c)return;
   attachChat(c);subMsgs();
 }
+function subUser(c){
+  c.unUser&&c.unUser();c.unUser=null;
+  if(c.type!=="dm"||!c.ou||c.ou===uid)return;
+  c.unUser=onSnapshot(doc(db,"users",c.ou),s=>{if(s.exists()){cache[c.ou]={id:c.ou,...s.data(),_t:Date.now()};c.user=cache[c.ou];head()}},()=>{});
+}
 function attachChat(c){
   c.unChat&&c.unChat();
-  c.unChat=onSnapshot(CH(c.cid),s=>{
+  c.unChat=onSnapshot(CH(c.cid),{includeMetadataChanges:true},s=>{
     if(cur!==c)return;
-    if(!s.exists()){if(c.type!=="dm"){toast("Чат удалён");back()}return}
+    if(!s.exists()){if(s.metadata.fromCache)return;if(c.type!=="dm"){toast("Чат удалён");back()}return}
     c.data={id:c.cid,...s.data()};head();bars();ticks();markRead();
   },e=>retryOrToast(c,e,()=>attachChat(c)));
 }
@@ -2158,12 +2204,19 @@ function retryOrToast(c,e,fn){
 }
 function subMsgs(){
   const c=cur;c.unMsg&&c.unMsg();
-  c.unMsg=onSnapshot(query(collection(db,"chats",c.cid,"messages"),orderBy("createdAt"),limitToLast(c.lim)),{includeMetadataChanges:true},s=>{if(cur===c)drawMsgs(s)},e=>retryOrToast(c,e,subMsgs));
+  c.unMsg=onSnapshot(query(collection(db,"chats",c.cid,"messages"),orderBy("createdAt"),limitToLast(c.lim)),{includeMetadataChanges:true},s=>{if(cur!==c||(c.first&&s.metadata.fromCache&&navigator.onLine&&(c.fu>0||!s.size)))return;drawMsgs(s)},e=>retryOrToast(c,e,subMsgs));
 }
 function leaveChat(){const c=cur;if(!c)return;attReset();mnHide();{const tb=E("ttlbar");if(tb)tb.style.display="none"}E("selbar").style.display="none";E("msgs").classList.remove("selmode");E("chatv").classList.remove("selmode");c.unChat&&c.unChat();c.unMsg&&c.unMsg();c.unUser&&c.unUser();clearTimeout(c.tt);if(rec)recStop(true);saveDraft();cur=null}
 function closeChat(){leaveChat();E("chatv").style.display="none";closeOv();E("viewer").style.display="none"}
 function back(){if(history.state&&history.state.chat)history.back();else closeChat()}
 window.addEventListener("popstate",()=>{if(cur)closeChat()});
+/* свёрнутое приложение: через минуту отключаем слушатели открытого чата */
+let hidTm=0;
+document.addEventListener("visibilitychange",()=>{
+  clearTimeout(hidTm);
+  if(document.hidden)hidTm=setTimeout(()=>{const c=cur;if(!c||!c.unMsg)return;c.unChat&&c.unChat();c.unMsg();c.unUser&&c.unUser();c.unChat=c.unMsg=c.unUser=null;c.paused=true},60000);
+  else if(cur&&cur.paused){cur.paused=false;attachChat(cur);subMsgs();subUser(cur)}
+});
 function saveDraft(){if(!cur)return;const v=E("mt").value;if(v)Lx.drafts[cur.cid]=v;else delete Lx.drafts[cur.cid];saveL()}
 
 function typingNames(){const c=cur,t=(c.data&&c.data.typing)||{};const a=Object.entries(t).filter(([k,v])=>k!==uid&&Date.now()-v<5000).map(([k])=>k);if(!a.length)return"";const act=k=>t[k]%1?"записывает голосовое":"печатает";if(c.type==="dm")return act(a[0])+"...";if(t[a[0]]%1)return((cache[a[0]]||{}).name||"кто-то").split(" ")[0]+" "+act(a[0])+"...";return a.slice(0,2).map(k=>((cache[k]||{}).name||"кто-то").split(" ")[0]).join(", ")+" печатает"}
@@ -2224,14 +2277,14 @@ function drawMsgs(s){
   /* пришло только подтверждение сервера: меняем часики на галочку без перерисовки */
   if(s.metadata&&"fromCache" in s.metadata&&!c.first&&!s.docChanges().length&&c.raw&&c.raw.length===s.docs.length){c.raw=s.docs;s.docs.forEach(d=>{const x=c.tk.get(d.id);if(x)x.p=d.metadata.hasPendingWrites});ticks();return}
   const ch=new Set(),nw=new Set();let incoming=0;
-  s.docChanges().forEach(x=>{if(x.type!=="removed"){ch.add(x.doc.id);if(x.type==="added")nw.add(x.doc.id);if(x.type==="added"&&!c.first&&x.doc.data({serverTimestamps:"estimate"}).from!==uid)incoming++}});
+  s.docChanges().forEach(x=>{if(x.type!=="removed"){ch.add(x.doc.id);const isNew=x.type==="added"&&!c.els.has(x.doc.id);if(isNew)nw.add(x.doc.id);if(isNew&&!c.first&&x.doc.data({serverTimestamps:"estimate"}).from!==uid)incoming++}});
   const clr=Lx.clr[c.cid]||0,hm=Lx.hm[c.cid]||[];
   const nowT=Date.now(),seeAll=isAdm(c.data||{})||can(c.data||{},"post");let nextDue=0;c.raw=s.docs;
     const docs=s.docs.filter(d=>{const m0=d.data({serverTimestamps:"estimate"}),t0=ms(m0.createdAt);if(t0<=clr||hm.includes(d.id))return false;if(m0.sched&&t0>nowT){nextDue=nextDue?Math.min(nextDue,t0):t0;if(m0.from!==uid&&!seeAll)return false}if(m0.ttl){const v0=viewTs(m0,d.id);if(v0){const ex=v0+m0.ttl*1000;if(ex<=nowT){ttlClean(c,d,m0);return false}nextDue=nextDue?Math.min(nextDue,ex):ex}}return true});
     clearTimeout(c.schT);if(nextDue){const cc=c;c.schT=setTimeout(()=>{if(cur!==cc)return;const due=cc.raw.filter(d=>{const m1=d.data({serverTimestamps:"estimate"});return m1.sched&&ms(m1.createdAt)<=Date.now()});drawMsgs({docs:cc.raw,size:cc.raw.length,metadata:{},docChanges:()=>due.map(d=>({type:"modified",doc:d}))})},Math.min(2147000000,nextDue-nowT+400))}
   c.docs=docs;c.lastId=docs.length?docs[docs.length-1].id:null;
   const frag={list:[],append(...x){this.list.push(...x)}},live=new Set(),n=docs.length;let ld="",mark=null;
-  if(s.size>=c.lim){const mb=h("button","more","Загрузить ещё");mb.onclick=()=>{c.keep=l.scrollHeight-l.scrollTop;c.lim+=100;subMsgs()};frag.append(mb)}
+  if(s.size>=c.lim){const mb=h("button","more","Загрузить ещё");mb.onclick=()=>{c.keep=l.scrollHeight-l.scrollTop;c.lim+=35;subMsgs()};frag.append(mb)}
   docs.forEach((d,i)=>{
     const m=d.data({serverTimestamps:"estimate"}),t=ms(m.createdAt)||Date.now(),dk=dayKey(t);
     if(dk!==ld){ld=dk;frag.append(h("div","dsep",dayLabel(t)))}
@@ -2314,6 +2367,7 @@ function buildMsg(d,m,t){
     b.append(i);if(m.text){const p=h("div","tx");p.append(rich(m.text,m.ce));b.append(p)}
   }
   else if(m.type==="poll"){b.classList.add("plm");b.append(pollCard(c.cid,m,id))}
+  else if(m.type==="gameinv"){b.append(gCard(m.room))}
   else if(m.type==="stickerpack"){b.classList.add("plm");b.append(packCard(m))}
   else if(m.type==="vcircle"){b.append(h("div","tx gone","Видеосообщение больше не поддерживается"))}
   else if(m.type==="geo"){b.append(geoCard(m))}
@@ -2783,11 +2837,12 @@ function ownerTools(b){
     const r=await getDoc(doc(db,"usernames",n.toLowerCase()));if(!r.exists())return toast("Такого юзернейма нет");const id=r.data().uid;if(id===uid)return toast("Это твой аккаунт");
     toggle(res,"@"+n,()=>!!BAN[id],"разбанить","забанить",async v=>{try{await updateDoc(doc(db,"users",uid),{["banned."+id]:v?true:deleteField()});if(v)BAN[id]=true;else delete BAN[id]}catch(e){toast("Ошибка: "+(e.code||e.message))}});
   });
-  const s=secBox(b,"Жалобы"),list=h("div","col");list.append(h("div","sub","Загрузка…"));s.append(list);
-  Promise.all([...chats.values()].filter(c=>c.type==="dm").map(c=>getDocs(query(collection(db,"chats",c.id,"messages"),orderBy("createdAt","desc"),limit(20))).then(r=>r.docs.map(d=>d.data({serverTimestamps:"estimate"}))).catch(()=>[]))).then(a=>{
+  const s=secBox(b,"Жалобы"),list=h("div","col"),lb=mkBT("btn g","search","Показать жалобы");s.append(lb,list);
+  lb.onclick=()=>{list.replaceChildren(h("div","sub","Загрузка…"));
+  Promise.all([...chats.values()].filter(c=>c.type==="dm").sort((x,y)=>ms(y.lastAt)-ms(x.lastAt)).slice(0,30).map(c=>getDocs(query(collection(db,"chats",c.id,"messages"),orderBy("createdAt","desc"),limit(20))).then(r=>r.docs.map(d=>d.data({serverTimestamps:"estimate"}))).catch(()=>[]))).then(a=>{
     const l=a.flat().filter(m=>m.from!==uid&&typeof m.text==="string"&&m.text.startsWith(REP));
     list.replaceChildren(...l.map(m=>{const d=h("div","rep"),id=(m.text.match(/\nUID: (\S+)$/)||[])[1];d.append(rich(m.text));
-      if(id){const p=h("button","btn g","Профиль нарушителя");p.type="button";p.onclick=()=>openProfile(id);d.append(p)}return d}));if(!l.length)list.append(h("div","sub","Жалоб нет"))});
+      if(id){const p=h("button","btn g","Профиль нарушителя");p.type="button";p.onclick=()=>openProfile(id);d.append(p)}return d}));if(!l.length)list.append(h("div","sub","Жалоб нет"))});};
 }
 function rxSettings(c){
   closeOv();const set=new Set(c.data.rx||QUICK),b=h("div","glass mdl col"),g=h("div","rxset");
@@ -2819,12 +2874,21 @@ function openStyle(){
 }
 
 /* ===== владелец: выдача галочек ===== */
+function applyOwner(s){VER=(s.exists()&&s.data().verified)||{};PLUS=(s.exists()&&s.data().plus)||{};BAN=(s.exists()&&s.data().banned)||{};if(BAN[uid]&&!E("banned")){const o=h("div","","Аккаунт заблокирован администрацией MAQW");o.id="banned";document.body.append(o)}else if(!BAN[uid])E("banned")?.remove();try{localStorage.setItem("maqw_plus_last",plusOn(uid)?"1":"0")}catch{}applyS();drawList();if(cur&&cur.data)head();renderProfile();if(isOwner())buildSettings()}
+async function refreshOwner(){
+  if(!uid||!ownerUid||isOwner()||Date.now()-owT<900000)return;owT=Date.now();
+  try{applyOwner(await getDoc(doc(db,"users",ownerUid)))}catch{}
+}
+setInterval(()=>{if(!document.hidden)refreshOwner()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshOwner()});
 async function loadOwner(){
   try{
     if(!ownerUid){const r=await getDoc(doc(db,"usernames",OWNER_USERNAME));if(r.exists())ownerUid=r.data().uid||""}
     if(!ownerUid)return;
     if(isOwner())buildSettings();
-    onSnapshot(doc(db,"users",ownerUid),s=>{VER=(s.exists()&&s.data().verified)||{};PLUS=(s.exists()&&s.data().plus)||{};BAN=(s.exists()&&s.data().banned)||{};if(BAN[uid]&&!E("banned")){const o=h("div","","Аккаунт заблокирован администрацией MAQW");o.id="banned";document.body.append(o)}else if(!BAN[uid])E("banned")?.remove();try{localStorage.setItem("maqw_plus_last",plusOn(uid)?"1":"0")}catch{}applyS();drawList();if(cur&&cur.data)head();renderProfile();if(isOwner())buildSettings()},()=>{});
+    unOwner&&unOwner();unOwner=null;
+    if(isOwner())unOwner=onSnapshot(doc(db,"users",ownerUid),applyOwner,()=>{});
+    else await refreshOwner();
   }catch{}
 }
 async function giveVer(tid,k){
@@ -2840,12 +2904,12 @@ function verMenu(id){
         VER[id]&&{i:"close",t:"Снять галочку",d:1,f:()=>giveVer(id,null).then(()=>openProfile(id))}].filter(Boolean));
 }
 async function fetchChannels(){
-  try{const r=await getDocs(query(collection(db,"chats"),where("type","==","channel")));
+  try{const r=await getDocs(query(collection(db,"chats"),where("type","==","channel"),limit(200)));
     return{list:r.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"})})),full:true}}
   catch(e){
     /* правила не дают читать все каналы: показываем публичные и свои */
     const found=new Map();chats.forEach(c=>{if(c.type==="channel")found.set(c.id,c)});
-    const r=await getDocs(query(collection(db,"handles"),where("kind","==","channel")));
+    const r=await getDocs(query(collection(db,"handles"),where("kind","==","channel"),limit(200)));
     await Promise.all(r.docs.map(async d=>{const id=d.data().cid;if(!id||found.has(id))return;try{const x=await getDoc(CH(id));if(x.exists())found.set(id,{id,...x.data()})}catch{}}));
     return{list:[...found.values()],full:false}
   }
@@ -3488,17 +3552,21 @@ function hidReveal(){hidShow=true;clearTimeout(hidT);hidT=setTimeout(()=>{hidSho
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&hidShow){hidShow=false;drawList()}});
 
 /* ===== панель владельца: статистика ===== */
-async function loadStats(box){
-  const U=collection(db,"users"),now=Date.now(),D=864e5,cnt=async q=>(await getCountFromServer(q)).data().count;
+let stsC=null;
+async function loadStats(box,force){
+  const U=collection(db,"users"),D=864e5,cnt=async q=>(await getCountFromServer(q)).data().count;
   try{
-    const [total,online,d1,d7,n1,n7]=await Promise.all([
-      cnt(query(U)),cnt(query(U,where("lastSeen",">",new Date(now-100000)))),cnt(query(U,where("lastSeen",">",new Date(now-D)))),
-      cnt(query(U,where("lastSeen",">",new Date(now-7*D)))),cnt(query(U,where("createdAt",">",new Date(now-D)))),cnt(query(U,where("createdAt",">",new Date(now-7*D))))]);
-    let chatsN=null;try{chatsN=await cnt(query(collection(db,"chats")))}catch{}
-    let days=null,last=[],onl=[];
-    try{const r=await getDocs(query(U,where("createdAt",">",new Date(now-14*D)),orderBy("createdAt","desc"),limit(800)));days=new Array(14).fill(0);r.docs.forEach(d=>{const k=Math.floor((now-ms(d.data().createdAt))/D);if(k>=0&&k<14)days[13-k]++})}catch{}
-    try{const r=await getDocs(query(U,orderBy("createdAt","desc"),limit(6)));last=r.docs.map(d=>({id:d.id,...d.data()}))}catch{}
-    try{const r=await getDocs(query(U,where("lastSeen",">",new Date(now-100000)),orderBy("lastSeen","desc"),limit(10)));onl=r.docs.map(d=>({id:d.id,...d.data()}))}catch{}
+    if(force||!stsC||Date.now()-stsC.now>600000){
+      const now=Date.now(),after=(f,ms0)=>where(f,">",new Date(now-ms0));
+      const [total,online,d1,d7,n1,n7]=await Promise.all([cnt(query(U)),cnt(query(U,after("lastSeen",100000))),cnt(query(U,after("lastSeen",D))),cnt(query(U,after("lastSeen",7*D))),cnt(query(U,after("createdAt",D))),cnt(query(U,after("createdAt",7*D)))]);
+      let chatsN=null;try{chatsN=await cnt(query(collection(db,"chats")))}catch{}
+      let days=null,last=[],onl=[];
+      try{days=await Promise.all(Array.from({length:14},(_,i)=>{const k=13-i;return cnt(query(U,after("createdAt",(k+1)*D),where("createdAt","<=",new Date(now-k*D))))}))}catch{}
+      try{const r=await getDocs(query(U,orderBy("createdAt","desc"),limit(6)));last=r.docs.map(d=>({id:d.id,...d.data()}))}catch{}
+      try{const r=await getDocs(query(U,after("lastSeen",100000),orderBy("lastSeen","desc"),limit(10)));onl=r.docs.map(d=>({id:d.id,...d.data()}))}catch{}
+      stsC={now,total,online,d1,d7,n1,n7,chatsN,days,last,onl};
+    }
+    const {now,total,online,d1,d7,n1,n7,chatsN,days,last,onl}=stsC;
     box.replaceChildren();
     const grid=h("div","stgrid");
     const card=(ic,val,lab,cls)=>{const c=h("div","stc2"+(cls?" "+cls:"")),i=h("div","sci");if(ic==="live")i.innerHTML='<span class="lvd"></span>';else i.innerHTML=SV(ic);c.append(i,h("div","scv",String(val)),h("div","scl",lab));return c};
@@ -3514,7 +3582,7 @@ async function loadStats(box){
     }
     if(onl.length){box.append(h("div","sub lbl","Сейчас в сети"));onl.forEach(u=>{const r=urow(u,"@"+u.username);r.style.marginBottom="6px";r.onclick=()=>openProfile(u.id);box.append(r)})}
     if(last.length){box.append(h("div","sub lbl","Последние регистрации"));last.forEach(u=>{const r=urow(u,"@"+u.username+" · "+new Date(ms(u.createdAt)).toLocaleDateString("ru-RU"));r.style.marginBottom="6px";r.onclick=()=>openProfile(u.id);box.append(r)})}
-    box.append(h("div","sub hint","Обновлено в "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+". Обновляется автоматически раз в 5 минут."));
+    box.append(h("div","sub hint","Обновлено в "+new Date(now).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+". Свежие данные — по кнопке «Обновить»."));
   }catch(e){
     box.replaceChildren(h("div","sub hint",e.code==="resource-exhausted"
       ?"Исчерпан лимит запросов Firebase (resource-exhausted). Дневной лимит бесплатного тарифа сбрасывается в полночь по тихоокеанскому времени. Расход можно посмотреть в консоли Firebase: Firestore → Usage."
@@ -3525,8 +3593,7 @@ async function loadStats(box){
 function statsBlock(b){
   const s=secBox(b,"Статистика MAQW"),box=h("div","col"),bt=mkBT("btn g","timer","Обновить");
   box.append(h("div","sub","Считаю…"));s.append(box,bt);
-  const go=()=>loadStats(box);bt.onclick=go;go();
-  const t=setInterval(()=>{if(!document.body.contains(box))return clearInterval(t);if(!document.hidden)go()},300000);
+  bt.onclick=()=>loadStats(box,true);loadStats(box);
 }
 
 /* ===== редактор формы: реакции и эмодзи ===== */
@@ -3690,22 +3757,22 @@ function pgPlus(){page("MAQW+",b=>{
 })}
 
 /* ===== истории (публикует MAQW+, смотрят все) ===== */
-const stCache=new Map(),stCid=u=>"st_"+u,stSeen=()=>Lx.sv||(Lx.sv={}),stRef=(cid,id)=>doc(db,"chats",cid,"messages",id);
+const stCache=new Map(Object.entries(LS.g("maqw_st"+SLOT,{}))),stSave=()=>LS.s("maqw_st"+SLOT,Object.fromEntries(stCache)),stDrop=id=>{stCache.delete(id);stSave()},stCid=u=>"st_"+u,stSeen=()=>Lx.sv||(Lx.sv={}),stRef=(cid,id)=>doc(db,"chats",cid,"messages",id);
 let stLast=0,stBusy=false;
 const agoTxt=t=>{const d=Date.now()-t;if(d<6e4)return"только что";if(d<36e5)return Math.floor(d/6e4)+" мин назад";if(d<864e5)return Math.floor(d/36e5)+" ч назад";return Math.floor(d/864e5)+" дн назад"};
 async function storyInfo(id,force){
-  const c=stCache.get(id);if(!force&&c&&Date.now()-c.t<90000)return c.v;
+  const c=stCache.get(id);if(!force&&c&&Date.now()-c.t<600000)return c.v;
   let v=null;
   try{const s=await getDoc(CH(stCid(id)));if(s.exists()){const d=s.data();v={sx:+d.sx||0,members:d.members||[]}}}catch{}
-  stCache.set(id,{t:Date.now(),v});return v;
+  stCache.set(id,{t:Date.now(),v});stSave();return v;
 }
-function stSched(){if(Date.now()-stLast>60000&&!stBusy){stLast=Date.now();drawStories()}}
+function stSched(){if(Date.now()-stLast>600000&&!stBusy&&!document.hidden){stLast=Date.now();drawStories()}}
 async function drawStories(){
   const bar=E("stbar");if(!bar||!uid||!prof)return;stBusy=true;
   try{
     const ids=new Set(prof.contacts||[]);listData.forEach(({e})=>{if(e&&e.dm&&e.u&&e.u.id&&e.u.id!==uid)ids.add(e.u.id)});
-    const mine=await storyInfo(uid,true),act=[];
-    await Promise.all([...ids].slice(0,40).map(async id=>{const v=await storyInfo(id);if(v&&v.sx>Date.now())act.push({id,sx:v.sx})}));
+    const mine=await storyInfo(uid),act=[];
+    await Promise.all([...ids].slice(0,30).map(async id=>{const v=await storyInfo(id);if(v&&v.sx>Date.now())act.push({id,sx:v.sx})}));
     const seenOf=id=>((Lx.svx||{})[id]||0);
     act.sort((a,b)=>(seenOf(a.id)>=a.sx)-(seenOf(b.id)>=b.sx)||b.sx-a.sx);
     const us=await Promise.all(act.map(x=>getUser(x.id,60000)));
@@ -3725,8 +3792,10 @@ async function drawStories(){
   stBusy=false;
 }
 async function storyCleanup(){
-  try{const cid=stCid(uid),r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt"),limit(40)));
-    r.docs.forEach(d=>{const x=d.data();if((+x.exp||0)<Date.now())deleteDoc(d.ref||stRef(cid,d.id)).catch(()=>{})})}catch{}
+  const k="maqw_stc_"+uid;if(Date.now()-LS.g(k,0)<864e5)return;LS.s(k,Date.now());
+  try{const cid=stCid(uid),r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt"),limit(30)));
+    await Promise.all(r.docs.filter(d=>(+d.data().exp||0)<Date.now()).map(d=>deleteDoc(d.ref)));
+    if(r.size<30){await updateDoc(CH(cid),{sx:0});stDrop(uid)}}catch{}
 }
 async function openStories(aid){
   const cid=stCid(aid);
@@ -3734,8 +3803,8 @@ async function openStories(aid){
     const info=await storyInfo(aid,true);
     if(!info||info.sx<=Date.now())return toast("Активных историй нет");
     if(aid!==uid&&!info.members.includes(uid))await updateDoc(CH(cid),{members:arrayUnion(uid)});
-    const r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt"),limit(40))),now=Date.now();
-    const items=r.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"})})).filter(x=>x.type==="story"&&(+x.exp||0)>now);
+    const r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt","desc"),limit(30))),now=Date.now();
+    const items=r.docs.map(d=>({id:d.id,...d.data({serverTimestamps:"estimate"})})).filter(x=>x.type==="story"&&(+x.exp||0)>now).reverse();
     if(!items.length)return toast("Историй уже нет");
     storyViewer(aid,cid,items);
   }catch(e){toast("Не удалось открыть историю: "+(e.code||e.message))}
@@ -3838,9 +3907,9 @@ async function stDelete(it){
   const cid=stCid(uid);
   if(!await uiConfirm("Удалить эту историю?",{danger:1,ok:"Удалить"}))return;
   try{await deleteDoc(stRef(cid,it.id));
-    const r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt"),limit(40))),now=Date.now();
+    const r=await getDocs(query(collection(db,"chats",cid,"messages"),orderBy("createdAt","desc"),limit(30))),now=Date.now();
     const mx=Math.max(0,...r.docs.map(d=>d.data()).filter(x=>x.type==="story"&&(+x.exp||0)>now).map(x=>+x.exp));
-    await updateDoc(CH(cid),{sx:mx});stCache.delete(uid);toast("История удалена");const v=document.querySelector(".svw");v&&v.remove();drawStories();
+    await updateDoc(CH(cid),{sx:mx});stDrop(uid);toast("История удалена");const v=document.querySelector(".svw");v&&v.remove();drawStories();
   }catch(e){toast("Ошибка: "+(e.code||e.message))}
 }
 /* --- создание --- */
@@ -3927,7 +3996,7 @@ async function storyPost(m,hours){
   if(!ex)await setDoc(ref,{type:"channel",title:"Истории",owner:uid,admins:[uid],members:[uid],public:true,story:true,avatar:"",last:"",lastAt:serverTimestamp(),createdAt:serverTimestamp(),sx:0});
   await addDoc(collection(db,"chats",cid,"messages"),{from:uid,type:"story",createdAt:serverTimestamp(),exp,...m});
   const old=await storyInfo(uid,true);await updateDoc(ref,{sx:Math.max(exp,(old&&old.sx)||0)});
-  stCache.delete(uid);stLast=0;toast("История опубликована");drawStories();
+  stDrop(uid);stLast=0;toast("История опубликована");drawStories();
 }
 
 /* ===== каналы: просмотры, комментарии, статистика ===== */
@@ -3968,17 +4037,18 @@ function openComments(id){
   const msgOf=()=>{const d=c.docs.find(y=>y.id===id);return d?d.data({serverTimestamps:"estimate"}):{}};
   const ref=()=>doc(db,"chats",c.cid,"messages",id);
   const col=()=>collection(db,"chats",c.cid,"messages",id,"comments");
-  let fresh=[],ver=0,healed=false;
-  const heal=q=>{if(healed||q.metadata.fromCache||q.metadata.hasPendingWrites||q.size>=200)return;healed=true;
+  let fresh=[],ver=0,healed=false,lim=50,unsub=null;
+  const heal=q=>{if(healed||q.metadata.fromCache||q.metadata.hasPendingWrites||q.size>=lim)return;healed=true;
     const real=new Set(q.docs.map(d=>d.data().from)),gone=((msgOf().reactions||{}).nu||[]).filter(u=>!real.has(u));
     if(gone.length)updateDoc(ref(),{"reactions.nu":arrayRemove(...gone)}).catch(()=>{})};
   const draw=async()=>{
     const my=++ver,old=cmList(msgOf()).map(y=>({u:y.u,t:y.t,x:y.x,raw:y.raw})),l=[...old,...fresh].sort((p,q)=>p.t-q.t);
     const us=await Promise.all([...new Set(l.map(y=>y.u))].map(i=>getUser(i,60000))),mp={};us.forEach(u=>mp[u.id]=u);
     if(my!==ver)return;
-    const low=list.scrollHeight-list.scrollTop-list.clientHeight<80;count.textContent=l.length;
+    const low=list.scrollHeight-list.scrollTop-list.clientHeight<80;count.textContent=Math.max(l.length,cmCount(msgOf()));
     list.replaceChildren();if(!l.length)list.append(h("div","cs-empty","Комментариев пока нет. Будь первым"));
     const boss=c.data&&c.data.owner===uid;
+    if(fresh.length>=lim){const mb=h("button","more","Показать предыдущие");mb.onclick=()=>{lim+=50;sub();cmUnsub=unsub};list.append(mb)}
     l.forEach(y=>{
       const u=mp[y.u]||{id:y.u,name:"Удалённый аккаунт"},r=h("div","cs-row"),body=h("div","cs-body"),hd=h("div","cs-who");
       hd.append(nmEl(u.name?u:{...u,name:"Удалённый аккаунт"},"b"),h("small","",agoTxt(y.t)));body.append(hd,h("div","cs-text",y.x));r.append(av(u,36),body);
@@ -3990,7 +4060,8 @@ function openComments(id){
     });
     if(low)list.scrollTop=list.scrollHeight;
   };
-  const unsub=onSnapshot(query(col(),orderBy("t"),limitToLast(200)),q=>{fresh=q.docs.map(d=>{const v=d.data({serverTimestamps:"estimate"});return{id:d.id,u:v.from,x:String(v.text),t:v.t&&v.t.toMillis?v.t.toMillis():Date.now()}});heal(q);draw()},e=>toast("Комментарии не загрузились: "+(e.code||e.message)));
+  const sub=()=>{unsub&&unsub();unsub=onSnapshot(query(col(),orderBy("t"),limitToLast(lim)),q=>{fresh=q.docs.map(d=>{const v=d.data({serverTimestamps:"estimate"});return{id:d.id,u:v.from,x:String(v.text),t:v.t&&v.t.toMillis?v.t.toMillis():Date.now()}});heal(q);draw()},e=>toast("Комментарии не загрузились: "+(e.code||e.message)))};
+  sub();
   const send=mkB("send","cs-send","Отправить");send.disabled=true;
   const sync=()=>send.disabled=!inp.value.trim();
   const go=async()=>{
@@ -4002,7 +4073,7 @@ function openComments(id){
   let y0=null;const top=h("div","cs-top");top.append(grab,head);
   top.ontouchstart=e=>y0=e.touches[0].clientY;top.ontouchend=e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>80)closeOv();y0=null};
   const row=h("div","cs-bar");row.append(inp,send);b.append(top,list,row);ov(b);E("ov").classList.add("csw");draw();
-  const tk=setInterval(()=>{if(!b.isConnected||E("ov").style.display==="none"){clearInterval(tk);unsub()}},600);
+  cmUnsub=unsub;
 }
 function chStats(){
   const c=cur;if(!c||c.type!=="channel")return;closeOv();
@@ -4919,7 +4990,7 @@ function editProfile(){
     if(v===prof.username){unh.textContent="Это твой текущий юзернейм";return}
     if(!RE.test(v)){unh.textContent="3–20 символов: латиница, цифры и _";return}
     unh.textContent="Проверяю…";
-    tmr=setTimeout(async()=>{try{const [a,c]=await Promise.all([getDoc(doc(db,"usernames",v)),getDoc(doc(db,"handles",v))]);if(norm()!==v)return;const free=!a.exists()&&!c.exists();unh.textContent="@"+v+(free?" свободен":" уже занят");unh.className="unh "+(free?"ok":"bad")}catch{unh.textContent=""}},450)};bd.type="date";bd.value=prof.bday||"";
+    tmr=setTimeout(async()=>{try{const [a,c]=await Promise.all([getDoc(doc(db,"usernames",v)),getDoc(doc(db,"handles",v))]);if(norm()!==v)return;const free=v!=="gamesbot"&&!a.exists()&&!c.exists();unh.textContent="@"+v+(free?" свободен":" уже занят");unh.className="unh "+(free?"ok":"bad")}catch{unh.textContent=""}},450)};bd.type="date";bd.value=prof.bday||"";
   const ab=mkBT("btn g","camera","Сменить аватар");ab.onclick=()=>pickImg(f=>setImg("avatar",f,256,256));
   const bb=mkBT("btn g","image","Сменить баннер");bb.onclick=()=>pickImg(f=>setImg("banner",f,1000,640));
   const sv=h("button","btn","Сохранить");
@@ -5102,4 +5173,105 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 }
 /* лёгкий отклик на нажатие кнопок */
 document.addEventListener("click",e=>{if(S.vib&&navigator.vibrate&&e.isTrusted&&e.target.closest("button"))navigator.vibrate(8)},true);
+
+/* ================= Games ================= */
+let gEl=null,gUn=null,gId="",gD=null,gTm=0,gPrev="";
+const LB=id=>doc(db,"game_lobbies",id),gB=(t,f,c="")=>{const b=h("button",c,t);b.type="button";b.onclick=f;return b},gC=(...x)=>{const d=h("div","gc");d.append(...x);return d};
+const gIcon=()=>{const d=h("div","gbi");d.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M15 12h18c6.600 0 10.500 6 11.800 14.500C46 34 44 38 40 38c-3.500 0-5.500-4-9-6H17c-3.500 2-5.500 6-9 6-4 0-6-4-4.800-11.500C4.500 18 8.400 12 15 12Z"/><path stroke="var(--a2)" stroke-width="3.6" stroke-linecap="round" d="M15 19v8M11 23h8"/><circle cx="32" cy="26" r="2.700" fill="var(--a3)"/><circle cx="36.500" cy="20.500" r="2.700" fill="var(--a2)"/></svg>';return d};
+const gErr=e=>toast("Games: "+(e.code==="permission-denied"?"нужно обновить правила Firestore":e.message||e.code));
+function gName(){const n=h("b","","Games "),t=h("span","chtick");t.innerHTML=ROSE;n.append(t);return n}
+function gRow(){const r=h("div","row glass"),m=h("div","grow");m.append(gName(),h("div","sub","@gamesbot · игры с друзьями"));r.append(gIcon(),m);r.onclick=()=>gHub();return r}
+const gHit=q=>!q||"games @gamesbot игры".includes(q.toLowerCase());
+const gDL=drawList;drawList=function(){gDL();const box=E("chatlist"),q=E("cs").value.trim();if(flt==="bot"){if(gHit(q))box.replaceChildren(gRow());else box.replaceChildren(h("p","empty","Ничего не найдено"))}else if(q&&gHit(q))box.prepend(gRow())};
+const gDS=doSearch;doSearch=async function(){await gDS();const q=E("q").value.trim();if(q.length>1&&gHit(q)){E("found").querySelector(".empty")?.remove();E("found").prepend(gRow())}};
+function gOpen(){
+  if(!gEl){closeOv();if(cur)closeChat();gEl=h("div","gm");gEl.style.zIndex=(+getComputedStyle(E("ov")).zIndex||50)-1;gEl.append(h("div"));document.body.append(gEl);history.pushState({gm:1},"")}
+  return gEl.firstChild}
+let gHb=0,gOpp="",gOppAt=0;
+const gKey=()=>"maqw_game_"+uid,gEmpty=()=>Object.fromEntries([...Array(9)].map((_,i)=>["c"+i,"-"])),gStr=d=>[...Array(9)].map((_,i)=>d.b["c"+i]).join("");
+const gLine=b=>["012","345","678","036","147","258","048","246"].map(l=>[...l].map(Number)).find(l=>b[l[0]]!=="-"&&l.every(j=>b[j]===b[l[0]]))||[];
+function gStop(){clearTimeout(gTm);clearInterval(gHb);gUn&&gUn();gUn=null;gD=null;gPrev=gOpp="";const id=gId;gId="";return id}
+function gClose(){gStop();gEl?.remove();gEl=null}
+const gQuit=(id,l)=>gTx(id,d=>{if(d.status==="left"||d.left)return;if(d.status==="done")return{left:l};
+  if(d.status==="playing"&&d.s[0]+d.s[1]>=3)return{status:"done",win:d.p.find(x=>x!==l),left:l};return{status:"left",left:l}});
+async function gLeave(){const id=gStop();if(id){localStorage.removeItem(gKey());await gQuit(id,uid)}}
+function gBeat(){
+  const id=gId,d=gD;if(!id||!d||d.status==="left"||d.left)return;
+  updateDoc(LB(id),{["seen."+uid]:serverTimestamp()}).then(()=>{const o=d.p.find(x=>x!==uid);if(o&&gId===id&&Date.now()-gOppAt>100000)return gQuit(id,o)}).catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)gBeat()});
+async function gExit(toHub){if(gD&&gD.status==="playing"&&!await uiConfirm("Покинуть матч? После 3 результативных раундов сопернику засчитают победу.",{danger:1,ok:"Выйти"}))return false;await gLeave();if(toHub)gHub();else gClose();return true}
+addEventListener("popstate",async()=>{if(gEl&&!await gExit())history.pushState({gm:1},"")});
+const gHead=back=>{const r=h("div","gr"),t=h("div","f");t.append(gName(),h("div","sub","@gamesbot"));r.append(gB("‹",back),t,gIcon());return r};
+function gHub(tabN=0){
+  const root=gOpen(),tabs=h("div","gr"),body=h("div");gStop();
+  ["Игры","Войти по коду","Топ игроков"].forEach((t,i)=>tabs.append(gB(t,()=>gHub(i),"f"+(i===tabN?" go":""))));
+  root.replaceChildren(gHead(()=>history.back()),tabs,body);body.style.cssText="display:flex;flex-direction:column;gap:12px";
+  if(tabN===0){const pv=h("div","gg gpv");[..."XO  X O X"].forEach(c=>pv.append(h("span","",c.trim())));
+    body.append(gC(h("h3","","Крестики-Нолики 3×3 • До 5 побед"),h("p","sub","В рейтинг: один соперник раз в сутки, до 5 побед в сутки, аккаунтам от 3 дней."),pv,h("p","sub","Собери три в ряд. Ничья очков не даёт, после раунда знаки меняются. Матч до 5 побед."),gB("Создать лобби",gCreate,"go")))}
+  else if(tabN===1){const i=h("input");i.placeholder="Код из 6 символов";i.maxLength=6;i.style.cssText="width:100%;text-align:center;text-transform:uppercase;letter-spacing:4px";body.append(gC(i,h("p"),gB("Войти",()=>gJoin(i.value),"go")))}
+  else{const l=gC(h("div","sub","Загрузка…"));body.append(l);
+    getDocs(query(collection(db,"game_stats"),orderBy("wins","desc"),limit(10))).then(r=>{l.replaceChildren(...r.docs.map((d,i)=>{const x=d.data(),w=h("div","gr");w.style.padding="7px 0";w.append(h("b","",["🥇","🥈","🥉"][i]||String(i+1)),h("span","f",x.name),h("b","",x.wins+" 🏆"));return w}));if(r.empty)l.append(h("div","sub","Пока нет победителей"))}).catch(gErr)}
+}
+async function gCreate(){
+  const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",id=Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>A[n%32]).join("");
+  try{await setDoc(LB(id),{p:[uid],status:"waiting",b:gEmpty(),n:0,round:0,s:[0,0],res:"",win:"",paid:false,left:"",seen:{[uid]:serverTimestamp()}});gWatch(id)}catch(e){gErr(e)}
+}
+async function gJoin(code){
+  const id=String(code||"").trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(id))return toast("Код состоит из 6 символов");
+  if(gId===id)return;if(gId&&!await gExit(true))return;
+  try{await runTransaction(db,async t=>{const x=await t.get(LB(id));if(!x.exists())throw new Error("комната не найдена");const d=x.data();if(d.status==="left")throw new Error("лобби закрыто");if(d.p.includes(uid))return;if(d.p.length>1)throw new Error("в комнате уже двое");t.update(LB(id),{p:[d.p[0],uid],status:"playing",["seen."+uid]:serverTimestamp()})});gOpen();gWatch(id)}catch(e){gErr(e)}
+}
+function gWatch(id){
+  gStop();gId=id;localStorage.setItem(gKey(),id);gHb=setInterval(gBeat,30000);gUn=onSnapshot(LB(id),async x=>{
+    if(!x.exists())return;const d=x.data(),us=await Promise.all(d.p.map(i=>getUser(i)));if(gId!==id)return;gD=d;
+    const o=d.p.find(i=>i!==uid),v=o+String(d.seen?.[o]?.toMillis?.());if(o&&v!==gOpp){gOpp=v;gOppAt=Date.now()}gDraw(d,us);
+    clearTimeout(gTm);if(d.status==="playing"&&d.res)gTm=setTimeout(()=>gNext(id,d.round),d.p[0]===uid?2000:3500);
+    if(d.status==="done"&&d.win===uid&&!d.paid)gPay(id);
+  },gErr);
+}
+const gTx=(id,fn)=>runTransaction(db,async t=>{const d=(await t.get(LB(id))).data(),u=d&&fn(d,t);if(u)t.update(LB(id),u)}).catch(gErr);
+const gNext=(id,r)=>gTx(id,d=>d.status==="playing"&&d.res&&d.round===r&&{b:gEmpty(),n:0,round:r+1,res:""});
+async function gPay(id){
+  const L=LB(id),S1=doc(db,"game_stats",uid),mine=d=>d&&!d.paid&&d.win===uid;
+  try{await runTransaction(db,async t=>{
+    const d=(await t.get(L)).data(),st=(await t.get(S1)).data()||{};if(!mine(d))return;
+    const o=d.p.find(x=>x!==uid),fresh=!st.day||Date.now()-st.day.toMillis()>864e5;
+    t.set(S1,{wins:increment(1),name:prof.name,last:id,vs:{[o]:serverTimestamp()},day:fresh?serverTimestamp():st.day,today:fresh?1:st.today+1},{merge:true});
+    t.update(L,{paid:true})});toast("+1 победа в рейтинг")}
+  catch(e){if(e.code!=="permission-denied")return gErr(e);
+    await gTx(id,d=>mine(d)&&{paid:true});toast("Победа не пошла в рейтинг: лимит или слишком новый аккаунт",4500)}
+}
+const gTurn=d=>({sign:d.n%2?"O":"X",i:(d.round+d.n)%2});
+function gMove(k){
+  if(S.vib&&navigator.vibrate)navigator.vibrate(25);
+  gTx(gId,d=>{const T=gTurn(d),c="c"+k;if(d.status!=="playing"||d.res||d.b[c]!=="-"||d.p[T.i]!==uid)return;
+    const b={...d.b,[c]:T.sign},won=gLine(gStr({b})).length>0,sc=[...d.s];if(won)sc[T.i]++;
+    return{b,n:d.n+1,s:sc,res:won?uid:d.n===8?"draw":"",...(sc[T.i]>=5?{status:"done",win:uid}:{})}});
+}
+function gDraw(d,us){
+  const root=gOpen(),me=d.p.indexOf(uid),id=gId,exit=gB("Выйти в хаб",()=>gExit(true));
+  const head=gHead(()=>gExit(true));
+  if(d.status==="left"){root.replaceChildren(head,gC(h("h3","",d.left===uid?"Вы покинули игру":"Соперник покинул игру"),exit));if(d.left!==uid)toast("Соперник покинул игру");return}
+  if(d.status==="waiting"){const a=av(us[0],84);a.style.margin="auto";
+    root.replaceChildren(head,gC(a,h("h3","gpl","Ожидание второго игрока..."),h("div","sub","Код комнаты"),h("h1","",id),gB("Скопировать ссылку-приглашение",()=>navigator.clipboard.writeText(location.origin+location.pathname+"?game="+id).then(()=>toast("Ссылка скопирована")),"go"),h("p"),gB("Пригласить из чатов",()=>gInvite(id))),exit);return}
+  const board=gStr(d),line=gLine(board),T=gTurn(d),top=h("div","gr"),mark=i=>d.round%2===i?"X":"O";
+  const pl=i=>{const w=h("div"),a=av(us[i],52);a.style.margin="auto";w.append(a,h("div","sub",(i===me?"Вы":us[i].name.split(" ")[0])+" · "+mark(i)));return w};
+  top.append(pl(0),h("h1","",d.s[0]+" : "+d.s[1]),pl(1));
+  if(d.status==="done"){const won=d.win===uid;
+    root.replaceChildren(head,gC(h("h1","",won?"🏆 Вы чемпион!":"🏆 "+us[d.p.indexOf(d.win)].name+" — чемпион"),top,h("p","",(d.left&&d.left!==uid?"Соперник покинул игру. ":"")+(won?"Матч за вами!":d.left?"Матч окончен":"Возьмите реванш!")),...(d.left?[]:[gB("Реванш (новый матч до 5)",()=>gTx(id,x=>x.status==="done"&&x.paid&&!x.left&&{status:"playing",b:gEmpty(),n:0,round:x.round+1,s:[0,0],res:"",win:"",paid:false}),"go")]),exit));
+    if(gPrev!=="done")for(let i=0;i<60;i++){const c=h("i","gf");c.style.cssText=`left:${Math.random()*100}%;background:hsl(${i*47},90%,65%);animation-delay:${Math.random()}s`;gEl.append(c);setTimeout(()=>c.remove(),4200)}
+    gPrev="done";return}
+  const g=h("div","gg"),old=gPrev.length===9?gPrev:"---------";
+  [...board].forEach((c,k)=>{const b=gB(c==="-"?"":c,()=>gMove(k),c+(c!=="-"&&old[k]==="-"?" n":"")+(line.includes(k)?" w":""));b.setAttribute("aria-label","Клетка "+(k+1));g.append(b)});
+  gPrev=board;
+  const st=d.res?(d.res==="draw"?"Ничья!":d.res===uid?"Раунд за вами!":"Раунд за соперником"):d.p[T.i]===uid?"✨ Твой ход":"Ход соперника";
+  root.replaceChildren(head,gC(top),gC(h("b",d.res?"gpl":"",st)),gC(g),exit);
+}
+function gInvite(id){
+  const b=h("div","glass mdl col");b.append(h("h3","","Кого позвать?"));
+  listData.filter(x=>x.e.dm&&!x.e.self&&x.c.type==="dm").forEach(({c,e})=>{const r=urow(e.u,"Отправить вызов");r.onclick=async()=>{closeOv();try{await post({cid:c.id,type:"dm",members:c.members},{type:"gameinv",room:id},"Вызов в Games");toast("Приглашение отправлено")}catch(x){gErr(x)}};b.append(r)});
+  if(b.childElementCount===1)b.append(h("p","sub","Пока нет личных чатов — отправьте ссылку."));ov(b);
+}
+function gCard(room){const c=gC(h("div","","Приглашение в Games"),h("b","","Крестики-Нолики до 5 побед"),h("p"),gB("Принять вызов",e=>{e.stopPropagation();gJoin(room)},"go"));return c}
 </script></body></html>
