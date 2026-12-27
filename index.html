@@ -5289,9 +5289,14 @@ function gCard(room){const c=gC(h("div","","Приглашение в Games"),h(
 /* ===== Испорченный телефон (коды комнат начинаются с «1») ===== */
 document.head.append(h("style","",`.tp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tp>div{width:64px;font-size:12px;overflow:hidden;text-overflow:ellipsis}.tp .av,.tp .avw{margin:auto}
 .tcv{width:100%;aspect-ratio:4/3;background:#fff;border-radius:18px;touch-action:none;display:block}.tim{width:100%;border-radius:18px;background:#fff}
-.gm .tc{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)}.gm .tc.on{outline:3px solid var(--a2);transform:scale(1.15)}.gm .tb.on{background:var(--a1);color:#fff}.gm .tb{padding:9px 12px}
+.gm .tc{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)}.gm .tc.on{outline:3px solid var(--a2);transform:scale(1.15)}.gm .tb.on{border:2px solid var(--tx);background:rgba(128,128,128,.45)}.gm .tb{padding:9px 12px}
 .gm button:disabled{opacity:.4}.gm input.ti{width:100%;margin:10px 0}.tal{animation:tal .5s both;margin-top:12px}@keyframes tal{from{opacity:0;transform:translateY(16px) scale(.96)}}
-.tcard{background:linear-gradient(135deg,rgba(255,80,170,.45),rgba(90,120,255,.4)),var(--lq)!important}`));
+.gm .tb{display:inline-flex;align-items:center;gap:6px}.tbi{display:inline-flex}.tbi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gpv .tbi svg{width:22px;height:22px}.twho{display:flex;align-items:center;gap:8px;margin-bottom:6px;text-align:left}`));
+Object.assign(ICONS,{tbrush:'<path d="M9.5 14.5 19 4a1.8 1.8 0 012.5 2.5L11 16"/><path d="M8 14c-3 0-3 3.500-5 5 3 2 8 1 8-3a2.500 2.500 0 00-3-2z"/>',
+tbucket:'<path d="M5 11 12 4l7 7-7 7a2 2 0 01-3 0l-4-4a2 2 0 010-3zM5 12h13M9 2l3 3"/><path d="M20 15s2 2.500 2 4a2 2 0 01-4 0c0-1.500 2-4 2-4z"/>',
+tundo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
+tdice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01"/>'});
+const tBtn=(icon,text,f,c="")=>{const b=gB("",f,c);b.append(mkI(icon,"tbi"),h("span","",text));return b};
 const TI=id=>String(id)[0]==="1",TR=(id,p="")=>RR("tele/"+id+p);
 const TPH="Кот в деловом костюме опаздывает на маршрутку|Шрек жарит шашлык на крыше панельки|Илон Маск чинит ладу весту|Бабушка побеждает дракона тапком|Голубь открыл шаурмичную|Пингвин сдаёт на права|Дед Мороз загорает в июле|Ёжик в тумане ищет вай-фай|Медведь играет на балалайке в метро|Акула ест мороженое|Корова на сноуборде|Инопланетянин копает картошку|Хомяк стал директором банка|Рыцарь застрял в лифте|Жираф моется в хрущёвке|Динозавр стоит в очереди на почте|Колобок сбежал от курьера|Кощей делает зарядку|Баба-яга летит на пылесосе|Крокодил у стоматолога|Космонавт доит козу|Пельмень захватывает мир|Кактус хочет обниматься|Лягушка ведёт свадьбу|Вампир боится комара|Волк печёт блины зайцу|Учитель прячется от учеников|Снеговик в сауне|Осьминог жонглирует кастрюлями|Чайник влюбился в утюг|Енот стирает ноутбук|Супермен моет подъезд".split("|");
 const TCOL="#000000 #ffffff #808080 #c0c0c0 #ffd5b0 #8b4513 #e60000 #ff6b6b #ff8c00 #ffd700 #fff176 #00a651 #8ee04e #0057e7 #4fc3f7 #7b2ff7 #c77dff #ff4fa3".split(" ");
@@ -5311,7 +5316,7 @@ async function tJoin(id){
 }
 function tWatch(id){
   gOpen();gStop();gId=id;localStorage.setItem(gKey(),id);
-  let d,us={},key="",tick=0,alive=true,tab=0,grab=null,busy=false;
+  let d,us={},key="",tick=0,alive=true,tab=0,grab=null,busy=false,watched=0;
   const off=()=>onDisconnect(TR(id,"/p/"+uid));
   const exit=()=>gB("Выйти в хаб",async()=>{if(d&&d.s.st==="play"&&!await uiConfirm("Покинуть партию? Ваши ходы заполнятся автоматически.",{danger:1,ok:"Выйти"}))return;localStorage.removeItem(gKey());gHub()});
   const chain=(i,r)=>(i-r+100*d.s.o.length)%d.s.o.length;
@@ -5340,7 +5345,7 @@ function tWatch(id){
       const inp=h("input","ti");inp.maxLength=120;inp.placeholder=r?"Что здесь нарисовано?":"Придумайте смешную ситуацию";
       if(r){const im=h("img","tim");if(prev.startsWith("data:image/"))im.src=prev;box.append(im)}else box.append(h("h3","","Загадайте фразу"));
       box.append(inp);
-      if(!r)box.append(gB("🎲 Случайная тема",()=>inp.value=TPH[Math.random()*TPH.length|0]),h("p"));
+      if(!r)box.append(tBtn("tdice","Случайная тема",()=>inp.value=TPH[Math.random()*TPH.length|0],"tb"),h("p"));
       grab=auto=>inp.value.trim()||(auto?(r?"Не успел угадать 🤷":TPH[Math.random()*TPH.length|0]):"");
     }
     const send=async auto=>{
@@ -5364,16 +5369,33 @@ function tWatch(id){
     if(el)el.textContent=`Готовы: ${done} из ${o.length}`;
     if(done===o.length){const s=d.s;setTimeout(async()=>{
       if(!alive||d.s.r!==s.r||d.s.st!=="play")return;
-      try{await rset(TR(id,"/s"),s.r+1<o.length?{...s,r:s.r+1,at:rNow()}:{...s,st:"album"})}catch(e){console.warn(e)}},o[0]===uid?300:2500)}
+      try{await rset(TR(id,"/s"),s.r+1<o.length?{...s,r:s.r+1,at:rNow()}:{...s,st:"album",at:rNow()})}catch(e){console.warn(e)}},o[0]===uid?300:2500)}
   }
 
+  const item=(k,r)=>{const e=entry(k,r),w=h("div","tal");if(!e)return w;const top=h("div","twho");top.append(av(us[e.u],36),h("span","sub",who(e.u)+(!r?" загадывает":r%2?" рисует":" угадывает")));w.append(top);
+    if(r%2&&e.v.startsWith("data:image/")){const im=h("img","tim");im.src=e.v;w.append(im)}else w.append(h("h3","",e.v));return w};
+  const DUR=r=>r%2?5000:3500;
+
   function album(){
+    clearInterval(tick);
+    const {o,n,at}=d.s,one=o.reduce((a,_,r)=>a+DUR(r),0)+4000;
+    if(watched===n||!at||tNow()-at>=one*o.length)return browse();
+    let cur=-1,shown=0,next=0,box;
+    const step=()=>{
+      const t=Math.max(0,tNow()-at),k=Math.floor(t/one);
+      if(k>=o.length){watched=n;return album()}
+      if(k!==cur){cur=k;shown=next=0;box=gC(h("h3","","Альбом: "+who(o[k])));
+        show(h("h2","",`История ${k+1} из ${o.length}`),box,gB("Пропустить показ",()=>{watched=n;album()}),exit());gEl.scrollTop=0}
+      while(shown<o.length&&t%one>=next){const w=item(k,shown);box.append(w);if(shown)w.scrollIntoView({behavior:"smooth",block:"nearest"});next+=DUR(shown);shown++}
+    };
+    tick=setInterval(step,200);step();
+  }
+
+  function browse(){
     const {o}=d.s,tabs=h("div","tp"),list=[];
-    o.forEach((u,k)=>{const b=gB("",()=>{tab=k;album()},"tb"+(k===tab?" on":""));b.append(av(us[u],40));b.setAttribute("aria-label","Альбом: "+who(u));tabs.append(b)});
+    o.forEach((u,k)=>{const b=gB("",()=>{tab=k;browse()},"tb"+(k===tab?" on":""));b.append(av(us[u],40));b.setAttribute("aria-label","Альбом: "+who(u));tabs.append(b)});
     const box=gC(h("h3","","Альбом: "+who(o[tab])));
-    o.forEach((_,r)=>{const e=entry(tab,r);if(!e)return;list.push(e);
-      const w=h("div","tal");w.style.animationDelay=r*1.4+"s";w.append(h("div","sub",who(e.u)+(!r?" загадывает":r%2?" рисует":" угадывает")));
-      if(r%2&&e.v.startsWith("data:image/")){const im=h("img","tim");im.src=e.v;w.append(im)}else w.append(h("h3","",e.v));box.append(w)});
+    o.forEach((_,r)=>{const e=entry(tab,r);if(!e)return;list.push(e);box.append(item(tab,r))});
     const again=d.p&&Object.keys(d.p).sort((a,b)=>d.p[a]-d.p[b])[0]===uid;
     show(h("h2","","Альбом истории"),tabs,box,gB("Поделиться альбомом в чат",()=>share(list,who(o[tab])).catch(gErr),"go"),
       again?gB("Сыграть ещё раз",()=>rset(TR(id,"/s"),{st:"lobby",n:d.s.n}).catch(gErr)):h("p","sub","Новую партию запускает хост"),exit());
@@ -5436,15 +5458,16 @@ function painter(box){
   const pal=h("div","tp"),tools=h("div","tp"),sizes=h("div","tp");pal.style.margin=tools.style.margin=sizes.style.margin="10px 0";
   const mark=(row,b)=>{[...row.children].forEach(c=>c.classList.remove("on"));b.classList.add("on")};
   TCOL.forEach((c,i)=>{const b=gB("",()=>{color=c;mark(pal,b)},"tc"+(i?"":" on"));b.style.background=c;b.setAttribute("aria-label","Цвет "+c);pal.append(b)});
-  [["b","🖌 Кисть"],["e","🧽 Ластик"],["f","🪣 Заливка"]].forEach(([k,t],i)=>{const b=gB(t,()=>{tool=k;mark(tools,b)},"tb"+(i?"":" on"));tools.append(b)});
-  tools.append(gB("↶ Отменить",()=>{const s=hist.pop();if(s)x.putImageData(s,0,0)},"tb"),gB("🗑 Очистить",async()=>{if(await uiConfirm("Очистить холст?",{danger:1,ok:"Очистить"})){save();x.fillStyle="#fff";x.fillRect(0,0,480,360)}},"tb"));
+  [["b","Кисть","tbrush"],["e","Ластик","eraser"],["f","Заливка","tbucket"]].forEach(([k,t,ic],i)=>{const b=tBtn(ic,t,()=>{tool=k;mark(tools,b)},"tb"+(i?"":" on"));tools.append(b)});
+  tools.append(tBtn("tundo","Отменить",()=>{const s=hist.pop();if(s)x.putImageData(s,0,0)},"tb"),tBtn("trash","Очистить",async()=>{if(await uiConfirm("Очистить холст?",{danger:1,ok:"Очистить"})){save();x.fillStyle="#fff";x.fillRect(0,0,480,360)}},"tb"));
   [["Тонкая",3],["Средняя",7],["Толстая",15],["Маркер",28]].forEach(([t,v])=>{const b=gB(t,()=>{size=v;mark(sizes,b)},"tb"+(v===7?" on":""));sizes.append(b)});
   box.append(cv,pal,sizes,tools);
   return()=>tPack(cv);
 }
 
 /* подключение к существующему хабу */
-const tHub=gHub;gHub=function(n=0){tHub(n);if(n===0){const c=gC(h("h3","","Испорченный телефон • Gartic Phone (2–5 игроков)"),h("p","sub","Пишите, рисуйте и угадывайте по кругу, а в конце смотрите, во что превратилась фраза."),gB("Создать лобби",tCreate,"go"));c.classList.add("tcard");gOpen().lastChild.append(c)}};
+const tHub=gHub;gHub=function(n=0){tHub(n);if(n===0){const pv=h("div","gg gpv");["edit","tbrush","chat","tbucket","image","eraser","chat","tdice","edit"].forEach(k=>{const c=h("span");c.append(mkI(k,"tbi"));pv.append(c)});
+  gOpen().lastChild.append(gC(h("h3","","Испорченный телефон • 2–5 игроков"),h("p","sub","Gartic Phone: пишите, рисуйте и угадывайте по кругу."),pv,h("p","sub","В конце смотрите, во что превратилась фраза."),gB("Создать лобби",tCreate,"go")))}};
 const tJ=gJoin;gJoin=async function(code){const id=String(code||"").trim().toUpperCase();return TI(id)&&id.length===6?tJoin(id):tJ(code)};
 const tC=gCard;gCard=function(room){return TI(room)?gC(h("div","","Приглашение в Games"),h("b","","Испорченный телефон"),h("p"),gB("Присоединиться",e=>{e.stopPropagation();gJoin(room)},"go")):tC(room)};
 </script></body></html>
