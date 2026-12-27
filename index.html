@@ -5286,4 +5286,165 @@ function gInvite(id){
   if(b.childElementCount===1)b.append(h("p","sub","Пока нет личных чатов — отправьте ссылку."));ov(b);
 }
 function gCard(room){const c=gC(h("div","","Приглашение в Games"),h("b","","Крестики-Нолики до 5 побед"),h("p"),gB("Принять вызов",e=>{e.stopPropagation();gJoin(room)},"go"));return c}
+/* ===== Испорченный телефон (коды комнат начинаются с «1») ===== */
+document.head.append(h("style","",`.tp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tp>div{width:64px;font-size:12px;overflow:hidden;text-overflow:ellipsis}.tp .av,.tp .avw{margin:auto}
+.tcv{width:100%;aspect-ratio:4/3;background:#fff;border-radius:18px;touch-action:none;display:block}.tim{width:100%;border-radius:18px;background:#fff}
+.gm .tc{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)}.gm .tc.on{outline:3px solid var(--a2);transform:scale(1.15)}.gm .tb.on{background:var(--a1);color:#fff}.gm .tb{padding:9px 12px}
+.gm button:disabled{opacity:.4}.gm input.ti{width:100%;margin:10px 0}.tal{animation:tal .5s both;margin-top:12px}@keyframes tal{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.tcard{background:linear-gradient(135deg,rgba(255,80,170,.45),rgba(90,120,255,.4)),var(--lq)!important}`));
+const TI=id=>String(id)[0]==="1",TR=(id,p="")=>RR("tele/"+id+p);
+const TPH="Кот в деловом костюме опаздывает на маршрутку|Шрек жарит шашлык на крыше панельки|Илон Маск чинит ладу весту|Бабушка побеждает дракона тапком|Голубь открыл шаурмичную|Пингвин сдаёт на права|Дед Мороз загорает в июле|Ёжик в тумане ищет вай-фай|Медведь играет на балалайке в метро|Акула ест мороженое|Корова на сноуборде|Инопланетянин копает картошку|Хомяк стал директором банка|Рыцарь застрял в лифте|Жираф моется в хрущёвке|Динозавр стоит в очереди на почте|Колобок сбежал от курьера|Кощей делает зарядку|Баба-яга летит на пылесосе|Крокодил у стоматолога|Космонавт доит козу|Пельмень захватывает мир|Кактус хочет обниматься|Лягушка ведёт свадьбу|Вампир боится комара|Волк печёт блины зайцу|Учитель прячется от учеников|Снеговик в сауне|Осьминог жонглирует кастрюлями|Чайник влюбился в утюг|Енот стирает ноутбук|Супермен моет подъезд".split("|");
+const TCOL="#000000 #ffffff #808080 #c0c0c0 #ffd5b0 #8b4513 #e60000 #ff6b6b #ff8c00 #ffd700 #fff176 #00a651 #8ee04e #0057e7 #4fc3f7 #7b2ff7 #c77dff #ff4fa3".split(" ");
+let tOff=0;onValue(RR(".info/serverTimeOffset"),x=>tOff=x.val()||0);
+const tNow=()=>Date.now()+tOff;
+
+async function tCreate(){
+  const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",id="1"+Array.from(crypto.getRandomValues(new Uint8Array(5)),n=>A[n%32]).join("");
+  try{await rset(TR(id,"/p/"+uid),rNow());await rset(TR(id,"/s"),{st:"lobby",n:0});tWatch(id)}catch(e){gErr(e)}
+}
+async function tJoin(id){
+  if(gId===id)return;if(gId&&!await gExit(true))return;
+  try{const d=(await rget(TR(id))).val();if(!d||!d.s)throw new Error("комната не найдена");
+    const inGame=d.s.st==="play"&&(d.s.o||[]).includes(uid);
+    if(!inGame&&!(d.p||{})[uid]){if(d.s.st==="play")throw new Error("игра уже идёт");if(Object.keys(d.p||{}).length>=5)throw new Error("в комнате уже пятеро");await rset(TR(id,"/p/"+uid),rNow())}
+    tWatch(id)}catch(e){gErr(e)}
+}
+function tWatch(id){
+  gOpen();gStop();gId=id;localStorage.setItem(gKey(),id);
+  let d,us={},key="",tick=0,alive=true,tab=0,grab=null,busy=false;
+  const off=()=>onDisconnect(TR(id,"/p/"+uid));
+  const exit=()=>gB("Выйти в хаб",async()=>{if(d&&d.s.st==="play"&&!await uiConfirm("Покинуть партию? Ваши ходы заполнятся автоматически.",{danger:1,ok:"Выйти"}))return;localStorage.removeItem(gKey());gHub()});
+  const chain=(i,r)=>(i-r+100*d.s.o.length)%d.s.o.length;
+  const rows=()=>((d.d||{})["g"+d.s.n]||{});
+  const entry=(c,r)=>((rows()["c"+c]||{})["r"+r]);
+  const put=(c,r,v,u)=>rset(TR(id,`/d/g${d.s.n}/c${c}/r${r}`),{u,v});
+  const who=u=>us[u]?.name||"Игрок";
+  const people=list=>{const w=h("div","tp");list.forEach(u=>{const x=h("div");x.append(av(us[u],48),h("span","",who(u)));w.append(x)});return w};
+  const show=(...x)=>gOpen().replaceChildren(gHead(()=>history.back()),...x);
+
+  function lobby(ids){
+    const host=ids[0]===uid,go=gB("Начать игру",async()=>{try{await rset(TR(id,"/d"),null);await rset(TR(id,"/s"),{st:"play",n:d.s.n+1,r:0,at:rNow(),o:ids.slice(0,5)})}catch(e){gErr(e)}},"go");
+    go.disabled=ids.length<2;
+    show(gC(h("h3","","Испорченный телефон"),h("h1","",ids.length+" / 5"),people(ids),h("div","sub","Код комнаты"),h("h2","",id),
+      host?go:h("p","sub","Ждём, когда "+who(ids[0])+" начнёт игру"),h("p"),
+      gB("Скопировать ссылку",()=>copyTxt(location.origin+location.pathname+"?game="+id)),h("p"),gB("Пригласить из чатов",()=>gInvite(id))),exit());
+  }
+
+  function play(){
+    const {o,r,at}=d.s,n=o.length,i=o.indexOf(uid),c=chain(i,r),type=!r?"w":r%2?"d":"g",limit=type==="g"?45:60;
+    const cnt=h("b","",""),time=h("b","",""),top=h("div","gr");cnt.id="tcnt";top.append(cnt,h("span","sub",`Раунд ${r+1} из ${n}`),time);
+    const box=gC(),prev=r?entry(c,r-1)?.v||"":"";grab=null;
+    if(entry(c,r))box.append(h("h3","","Отправлено ✓"),h("p","sub","Ждём остальных"));
+    else if(type==="d"){box.append(h("p","sub","Нарисуйте"),h("h3","",prev));grab=painter(box)}
+    else{
+      const inp=h("input","ti");inp.maxLength=120;inp.placeholder=r?"Что здесь нарисовано?":"Придумайте смешную ситуацию";
+      if(r){const im=h("img","tim");if(prev.startsWith("data:image/"))im.src=prev;box.append(im)}else box.append(h("h3","","Загадайте фразу"));
+      box.append(inp);
+      if(!r)box.append(gB("🎲 Случайная тема",()=>inp.value=TPH[Math.random()*TPH.length|0]),h("p"));
+      grab=auto=>inp.value.trim()||(auto?(r?"Не успел угадать 🤷":TPH[Math.random()*TPH.length|0]):"");
+    }
+    const send=async auto=>{
+      if(busy||!grab||entry(c,r))return;const v=grab(auto);if(!v)return toast("Напишите что-нибудь");
+      busy=true;try{await put(c,r,v,uid)}catch(e){if(!auto)gErr(e)}busy=false;
+    };
+    if(grab)box.append(h("p"),gB("Готово!",()=>send(false),"go"));
+    show(gC(top),box,exit());
+    let last=0;
+    tick=setInterval(()=>{
+      const left=Math.ceil((at+limit*1000-tNow())/1000);time.textContent="⏱ "+Math.max(0,left);
+      if(left<=0)send(true);
+      /* за отключившихся ходы дописывает любой оставшийся */
+      const wait=o[0]===uid?4:8;
+      if(left<=-wait&&Date.now()-last>3000){last=Date.now();o.forEach((u,j)=>{const cj=chain(j,r);if(!entry(cj,r))put(cj,r,type==="d"?blank():"Игрок пропустил ход",u).catch(()=>{})})}
+    },300);
+  }
+
+  function count(){
+    const {o,r}=d.s,done=o.filter((u,j)=>entry(chain(j,r),r)).length,el=E("tcnt");
+    if(el)el.textContent=`Готовы: ${done} из ${o.length}`;
+    if(done===o.length){const s=d.s;setTimeout(async()=>{
+      if(!alive||d.s.r!==s.r||d.s.st!=="play")return;
+      try{await rset(TR(id,"/s"),s.r+1<o.length?{...s,r:s.r+1,at:rNow()}:{...s,st:"album"})}catch(e){console.warn(e)}},o[0]===uid?300:2500)}
+  }
+
+  function album(){
+    const {o}=d.s,tabs=h("div","tp"),list=[];
+    o.forEach((u,k)=>{const b=gB("",()=>{tab=k;album()},"tb"+(k===tab?" on":""));b.append(av(us[u],40));b.setAttribute("aria-label","Альбом: "+who(u));tabs.append(b)});
+    const box=gC(h("h3","","Альбом: "+who(o[tab])));
+    o.forEach((_,r)=>{const e=entry(tab,r);if(!e)return;list.push(e);
+      const w=h("div","tal");w.style.animationDelay=r*1.4+"s";w.append(h("div","sub",who(e.u)+(!r?" загадывает":r%2?" рисует":" угадывает")));
+      if(r%2&&e.v.startsWith("data:image/")){const im=h("img","tim");im.src=e.v;w.append(im)}else w.append(h("h3","",e.v));box.append(w)});
+    const again=d.p&&Object.keys(d.p).sort((a,b)=>d.p[a]-d.p[b])[0]===uid;
+    show(h("h2","","Альбом истории"),tabs,box,gB("Поделиться альбомом в чат",()=>share(list,who(o[tab])).catch(gErr),"go"),
+      again?gB("Сыграть ещё раз",()=>rset(TR(id,"/s"),{st:"lobby",n:d.s.n}).catch(gErr)):h("p","sub","Новую партию запускает хост"),exit());
+  }
+
+  async function share(list,name){
+    const W=480,parts=[];
+    for(const [r,e] of list.entries()){
+      if(r%2&&e.v.startsWith("data:image/")){const im=new Image();im.src=e.v;await im.decode();parts.push({u:e.u,im,H:360})}
+      else{const x=document.createElement("canvas").getContext("2d");x.font="22px sans-serif";const lines=[""];
+        for(const ch of e.v){const l=lines.length-1;if(x.measureText(lines[l]+ch).width>W-40)lines.push(ch);else lines[l]+=ch}
+        parts.push({u:e.u,lines,H:lines.length*30+10})}
+    }
+    const cv=document.createElement("canvas");cv.width=W;cv.height=70+parts.reduce((a,p)=>a+p.H+40,0);
+    const x=cv.getContext("2d");x.fillStyle="#1d1a3a";x.fillRect(0,0,W,cv.height);x.fillStyle="#fff";x.font="bold 24px sans-serif";x.fillText("Испорченный телефон: "+name,20,42,W-40);
+    let y=70;parts.forEach(p=>{x.fillStyle="#b9b4ff";x.font="16px sans-serif";x.fillText(who(p.u),20,y+22);y+=34;
+      if(p.im)x.drawImage(p.im,0,y,W,360);else{x.fillStyle="#fff";x.font="22px sans-serif";p.lines.forEach((l,k)=>x.fillText(l,20,y+24+k*30))}y+=p.H+6});
+    fwd({type:"image",data:cv.toDataURL("image/jpeg",.7),w:W,h:cv.height});
+  }
+
+  async function update(x){
+    const v=x.val();if(!v||!v.s)return;
+    const all=[...new Set([...Object.keys(v.p||{}),...(v.s.o||[])])];
+    await Promise.all(all.filter(u=>!us[u]).map(async u=>us[u]=await getUser(u)));
+    if(!alive)return;d=v;const s=d.s,ids=Object.keys(d.p||{}).sort((a,b)=>d.p[a]-d.p[b]);
+    if(s.st==="play")off().cancel();
+    else{off().remove();if(!ids.includes(uid)&&ids.length<5)rset(TR(id,"/p/"+uid),rNow()).catch(gErr)}
+    if(s.st==="play"&&!s.o.includes(uid)){show(gC(h("h3","","Игра началась без вас")),exit());return}
+    const k=s.st==="lobby"?"l"+ids:s.st==="album"?"a"+s.n:`p${s.n}.${s.r}.${!!entry(chain(s.o.indexOf(uid),s.r),s.r)}`;
+    if(k!==key){key=k;clearInterval(tick);if(s.st==="lobby"){tab=0;lobby(ids)}else if(s.st==="album")album();else play()}
+    if(s.st==="play")count();
+  }
+  gUn=onValue(TR(id),x=>update(x).catch(gErr),gErr);
+  gHere.push(()=>{alive=false;clearInterval(tick);if(d&&d.s.st!=="play"){off().cancel();rset(TR(id,"/p/"+uid),null).catch(()=>{})}});
+}
+
+function blank(){const c=document.createElement("canvas");c.width=480;c.height=360;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,480,360);return tPack(c)}
+function tPack(c){const u=c.toDataURL("image/webp",.5);return u.startsWith("data:image/webp")?u:c.toDataURL("image/jpeg",.6)}
+function painter(box){
+  const cv=h("canvas","tcv");cv.width=480;cv.height=360;
+  const x=cv.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,480,360);x.lineCap=x.lineJoin="round";
+  let color=TCOL[0],tool="b",size=7,pid=null,last;const hist=[];
+  const save=()=>{hist.push(x.getImageData(0,0,480,360));if(hist.length>15)hist.shift()};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*480/r.width,(e.clientY-r.top)*360/r.height]};
+  const line=(a,b)=>{x.strokeStyle=tool==="e"?"#fff":color;x.lineWidth=tool==="e"?size*2:size;x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.01,b[1]);x.stroke()};
+  function fill(px,py){
+    const img=x.getImageData(0,0,480,360),a=img.data,W=480,s=(py*W+px)*4,from=[a[s],a[s+1],a[s+2]],to=[1,3,5].map(i=>parseInt(color.substr(i,2),16));
+    const seen=new Uint8Array(W*360),st=[py*W+px];
+    while(st.length){const p=st.pop(),i=p*4;if(seen[p])continue;seen[p]=1;
+      if(Math.abs(a[i]-from[0])+Math.abs(a[i+1]-from[1])+Math.abs(a[i+2]-from[2])>96)continue;
+      a[i]=to[0];a[i+1]=to[1];a[i+2]=to[2];
+      if(p%W)st.push(p-1);if(p%W<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*359)st.push(p+W)}
+    x.putImageData(img,0,0);
+  }
+  cv.onpointerdown=e=>{e.preventDefault();if(pid!==null)return;save();const p=pt(e);
+    if(tool==="f")return fill(Math.min(479,Math.max(0,p[0]|0)),Math.min(359,Math.max(0,p[1]|0)));
+    pid=e.pointerId;cv.setPointerCapture(pid);last=p;line(p,p)};
+  cv.onpointermove=e=>{if(e.pointerId!==pid)return;const p=pt(e);line(last,p);last=p};
+  cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===pid)pid=null};
+  const pal=h("div","tp"),tools=h("div","tp"),sizes=h("div","tp");pal.style.margin=tools.style.margin=sizes.style.margin="10px 0";
+  const mark=(row,b)=>{[...row.children].forEach(c=>c.classList.remove("on"));b.classList.add("on")};
+  TCOL.forEach((c,i)=>{const b=gB("",()=>{color=c;mark(pal,b)},"tc"+(i?"":" on"));b.style.background=c;b.setAttribute("aria-label","Цвет "+c);pal.append(b)});
+  [["b","🖌 Кисть"],["e","🧽 Ластик"],["f","🪣 Заливка"]].forEach(([k,t],i)=>{const b=gB(t,()=>{tool=k;mark(tools,b)},"tb"+(i?"":" on"));tools.append(b)});
+  tools.append(gB("↶ Отменить",()=>{const s=hist.pop();if(s)x.putImageData(s,0,0)},"tb"),gB("🗑 Очистить",async()=>{if(await uiConfirm("Очистить холст?",{danger:1,ok:"Очистить"})){save();x.fillStyle="#fff";x.fillRect(0,0,480,360)}},"tb"));
+  [["Тонкая",3],["Средняя",7],["Толстая",15],["Маркер",28]].forEach(([t,v])=>{const b=gB(t,()=>{size=v;mark(sizes,b)},"tb"+(v===7?" on":""));sizes.append(b)});
+  box.append(cv,pal,sizes,tools);
+  return()=>tPack(cv);
+}
+
+/* подключение к существующему хабу */
+const tHub=gHub;gHub=function(n=0){tHub(n);if(n===0){const c=gC(h("h3","","Испорченный телефон • Gartic Phone (2–5 игроков)"),h("p","sub","Пишите, рисуйте и угадывайте по кругу, а в конце смотрите, во что превратилась фраза."),gB("Создать лобби",tCreate,"go"));c.classList.add("tcard");gOpen().lastChild.append(c)}};
+const tJ=gJoin;gJoin=async function(code){const id=String(code||"").trim().toUpperCase();return TI(id)&&id.length===6?tJoin(id):tJ(code)};
+const tC=gCard;gCard=function(room){return TI(room)?gC(h("div","","Приглашение в Games"),h("b","","Испорченный телефон"),h("p"),gB("Присоединиться",e=>{e.stopPropagation();gJoin(room)},"go")):tC(room)};
 </script></body></html>
