@@ -2072,7 +2072,7 @@ async function getUser(id,age=Infinity){
 async function ent(c){
   if(c.type==="dm"){const o=(c.members||[]).find(x=>x!==uid)||uid;if(o===uid)return{name:"Избранное",icon:"bookmark",dm:1,self:1,id:o,u:SELF()};const u=await getUser(o,60000);return{name:u.name,avatar:u.avatar,dm:1,id:o,u}}
   return{name:c.title||"Без названия",avatar:c.avatar||"",id:c.id,icon:c.avatar?"":(c.type==="channel"?"megaphone":"users")}}
-function av(x,s=48,dot){const w=h("div","avw"),e=h("div","av");w.style.width=w.style.height=s+"px";e.style.fontSize=s*.4+"px";{const u0=x.u||x;if(!x.self&&u0.frame&&FRAMES[u0.frame])w.classList.add("fr","fr-"+u0.frame)}if(x.avatar&&avOk(x))e.style.backgroundImage="url("+x.avatar+")";else if(x.icon&&ICONS[x.icon])e.innerHTML=SV(x.icon);else e.textContent=x.icon||(x.name||"?")[0].toUpperCase();w.append(e);const u=x.u||x;if(dot&&u.lastSeen&&online(u))w.append(h("i","dot"));return w}
+function av(x,s=48,dot){const w=h("div","avw"),e=h("div","av");w.style.width=w.style.height=s+"px";e.style.fontSize=s*.4+"px";{const u0=x.u||x;if(!x.self&&u0.frame&&(FRAMES[u0.frame]||FRAMES_PLUS[u0.frame]))w.classList.add("fr","fr-"+u0.frame)}if(x.avatar&&avOk(x))e.style.backgroundImage="url("+x.avatar+")";else if(x.icon&&ICONS[x.icon])e.innerHTML=SV(x.icon);else e.textContent=x.icon||(x.name||"?")[0].toUpperCase();w.append(e);const u=x.u||x;if(dot&&u.lastSeen&&online(u))w.append(h("i","dot"));return w}
 function urow(u,sub){const r=h("div","row glass");r.append(av(u,50,true));const m=h("div","grow");m.append(nmEl(u,"b"),h("div","sub",sub));r.append(m);return r}
 
 /* ================= оверлеи ================= */
@@ -2974,17 +2974,19 @@ const FRAMES={
   aurora:"Аврора",
   flame:"Пламя",
   ice:"Лёд",
-  gold:"Золото",
-  sakura:"Сакура",
-  cosmos:"Космос",
   rubin:"Рубин",
   mint:"Мята",
   ember:"Угли",
+  cyber:"Киберпанк",
+  rosegold:"Розовое золото"
+};
+const FRAMES_PLUS={
+  gold:"Золото",
+  sakura:"Сакура",
+  cosmos:"Космос",
   rainbow:"Радуга",
   matrix:"Матрица",
   lavender:"Лаванда",
-  cyber:"Киберпанк",
-  rosegold:"Розовое золото"
 };
 let BAN={};
 const ROSE=(()=>{const p=(r,i)=>{const a=i*Math.PI/12;return(12+r*Math.cos(a)).toFixed(2)+" "+(12+r*Math.sin(a)).toFixed(2)};let d="M"+p(9.6,0);for(let i=1;i<=23;i+=2)d+="Q"+p(12.4,i)+" "+p(9.6,i+1);return'<svg viewBox="0 0 24 24"><path fill="#2aabee" d="'+d+'Z"/><path d="M7.4 12.3l3.1 3.1 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'})();
@@ -3042,9 +3044,31 @@ function openStyle(){
   closeOv();
   const b=h("div","glass mdl col");b.append(h("h3","","Рамка аватара"));
   const pv=h("div","stpv");pv.append(av(prof,88),nmEl(prof,"b"));b.append(pv);
+  const on=plusOn(uid);
   const g=h("div","stg2");
-  const cell=(id,label)=>{const c=h("div","stc"+((prof.frame||"")===id?" on":"")),w=h("div","stic");w.append(av({...prof,frame:id||undefined,u:undefined},48));c.append(w,h("span","",label));c.onclick=async()=>{if(await uStyle("frame",id||null))openStyle()};return c};
-  g.append(cell("","Без рамки"));Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k])));b.append(g);
+  const cell=(id,label,plus)=>{
+    const c=h("div","stc"+((prof.frame||"")===id?" on":""));
+    const w=h("div","stic");
+    w.append(av({...prof,frame:id||undefined,u:undefined},48));
+    c.append(w,h("span","",label));
+    if(plus){
+      if(!on){const l=h("span","tlk");l.innerHTML=SV("lock");c.append(l);c.style.opacity=".72"}
+      c.onclick=()=>{
+        if(!on)return plusModal("Эксклюзивные рамки");
+        uStyle("frame",id||null).then(ok=>{if(ok)openStyle()});
+      };
+    } else {
+      c.onclick=async()=>{if(await uStyle("frame",id||null))openStyle()};
+    }
+    return c;
+  };
+  g.append(cell("","Без рамки",false));
+  Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k],false)));
+  b.append(g);
+  b.append(h("div","sub lbl","Эксклюзив MAQW+"));
+  const g2=h("div","stg2");
+  Object.keys(FRAMES_PLUS).forEach(k=>g2.append(cell(k,FRAMES_PLUS[k],true)));
+  b.append(g2);
   const ok=h("button","btn","Готово");ok.onclick=closeOv;b.append(ok);ov(b);
 }
 
