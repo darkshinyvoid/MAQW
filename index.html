@@ -588,6 +588,7 @@ html.noblur #cx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb
 .hero h1.nm,.pc h3.nm{justify-content:center}
 .vb{display:inline-grid;width:1.15em;height:1.15em;flex:none;cursor:pointer;animation:a_vbs 3.6s ease-in-out infinite}
 .vb svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 4px rgba(139,92,246,.6))}
+.vb.vb-coo svg{filter:drop-shadow(0 1px 4px rgba(6,182,212,.7))}.bdg2{display:inline-flex;gap:3px;align-self:center;vertical-align:middle;flex:none}
 @keyframes a_vbs{0%,88%,100%{transform:none}94%{transform:scale(1.22) rotate(8deg)}}
 .stb{display:inline-grid;width:1.2em;height:1.2em;flex:none;cursor:pointer;animation:a_flt 3.2s ease-in-out infinite}
 .stb .rxi{width:100%;height:100%}
@@ -2803,7 +2804,7 @@ function uiPrompt(title,value,o){
 
 /* ===== галочки, рамки аватара, статусы ===== */
 const OWNER_USERNAME="milky",OWNER_UID="";   /* владелец MAQW: может выдавать галочки */
-let ownerUid=OWNER_UID,VER={};
+let ownerUid=OWNER_UID,VER={},COO={};
 const isOwner=()=>!!uid&&uid===ownerUid;
 (function(){const d=E("rxdefs"),g=d&&d.querySelector("defs");if(g)g.insertAdjacentHTML("beforeend",
  '<linearGradient id="rg-vb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e879f9"/></linearGradient>'+
@@ -2821,6 +2822,19 @@ function vbadge(id){
   const e=h("span","vb vb-"+k);e.innerHTML=VBSVG[k];e.title=VKINDS[k][0];
   e.onclick=ev=>{ev.stopPropagation();toast(VKINDS[k][0]+": "+VKINDS[k][1],3500)};
   return e;
+}
+const COOSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="rg-coo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".55" stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6.5" fill="url(#rg-coo)" stroke="#e2f8ff" stroke-width="1"/><path d="M13.6 4.800 7.300 13.300h4l-1 5.900 6.400-8.600h-4z" fill="#fff"/></svg>';
+function cooBadge(id){
+  if(!id||id===ownerUid||!COO[id])return null;
+  const t="COO MAQW: заместитель основателя",e=h("span","vb vb-coo");e.innerHTML=COOSVG;e.title=t;
+  e.onclick=ev=>{ev.stopPropagation();toast(t,3500)};return e;
+}
+async function giveCoo(tid,on){
+  try{
+    await updateDoc(doc(db,"users",uid),{["coo."+tid]:on?true:deleteField()});
+    if(on)COO[tid]=true;else delete COO[tid];
+    toast(on?"Статус COO выдан":"Статус COO снят");drawList();if(cur&&cur.data)head();renderProfile();return true;
+  }catch(e){toast("Ошибка: "+(e.code||e.message));return false}
 }
 const FRAMES={neon:"Неон",aurora:"Аврора",flame:"Пламя",ice:"Лёд",gold:"Золото",sakura:"Сакура",cosmos:"Космос"};
 let BAN={};
@@ -2886,7 +2900,7 @@ function openStyle(){
 }
 
 /* ===== владелец: выдача галочек ===== */
-function applyOwner(s){VER=(s.exists()&&s.data().verified)||{};PLUS=(s.exists()&&s.data().plus)||{};BAN=(s.exists()&&s.data().banned)||{};if(BAN[uid]&&!E("banned")){const o=h("div","","Аккаунт заблокирован администрацией MAQW");o.id="banned";document.body.append(o)}else if(!BAN[uid])E("banned")?.remove();try{localStorage.setItem("maqw_plus_last",plusOn(uid)?"1":"0")}catch{}applyS();drawList();if(cur&&cur.data)head();renderProfile();if(isOwner())buildSettings()}
+function applyOwner(s){VER=(s.exists()&&s.data().verified)||{};COO=(s.exists()&&s.data().coo)||{};PLUS=(s.exists()&&s.data().plus)||{};BAN=(s.exists()&&s.data().banned)||{};if(BAN[uid]&&!E("banned")){const o=h("div","","Аккаунт заблокирован администрацией MAQW");o.id="banned";document.body.append(o)}else if(!BAN[uid])E("banned")?.remove();try{localStorage.setItem("maqw_plus_last",plusOn(uid)?"1":"0")}catch{}applyS();drawList();if(cur&&cur.data)head();renderProfile();if(isOwner())buildSettings()}
 async function refreshOwner(){
   if(!uid||!ownerUid||isOwner()||Date.now()-owT<900000)return;owT=Date.now();
   try{applyOwner(await getDoc(doc(db,"users",ownerUid)))}catch{}
@@ -2977,6 +2991,7 @@ function pgOwner(){page("Панель владельца",root=>{
   const show=u=>{
     res.replaceChildren();res.append(urow(u,"@"+u.username+(verKind(u.id)?" · "+VKINDS[verKind(u.id)][0]:"")));
     [["v","Подтверждённая личность"],["o","Официальный аккаунт"]].forEach(([k,t])=>{const bt=mkBT("btn"+(VER[u.id]===k?"":" g"),"check",t);bt.onclick=async()=>{if(await giveVer(u.id,k)){show(u);drawLst()}};res.append(bt)});
+    if(u.id!==ownerUid){const on=!!COO[u.id],bt=mkBT("btn"+(on?" g dng":""),"bolt",on?"Снять статус COO":"Выдать статус COO");bt.onclick=async()=>{bt.disabled=true;await giveCoo(u.id,!on);show(u)};res.append(bt)}
     if(VER[u.id]){const bt=mkBT("btn g dng","close","Снять галочку");bt.onclick=async()=>{if(await giveVer(u.id,null)){show(u);drawLst()}};res.append(bt)}
   };
   go.onclick=async()=>{
@@ -3642,7 +3657,10 @@ function shapeEditor(file,o){
 }
 
 /* ===== группа значков: галочка и MAQW+ в одной капсуле ===== */
-function bdgGroup(id){return vbadge(id)}
+function bdgGroup(id){
+  const a=vbadge(id),b=cooBadge(id);if(!a||!b)return a||b;
+  const g=h("span","bdg2");g.append(a,b);return g;
+}
 
 /* ===== свои эмодзи в тексте (MAQW+) ===== */
 const CEK=()=>"maqw_ce_"+uid;
