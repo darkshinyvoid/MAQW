@@ -683,6 +683,23 @@ html.noblur #cx{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb
 .avw.fr-gold::before{background:conic-gradient(#fef9c3,#fbbf24,#b45309,#fde68a,#f59e0b,#fef9c3)}
 .avw.fr-sakura::before{animation-duration:18s;background:radial-gradient(circle 2.7px at 50% 5%,#fff 96%,transparent),radial-gradient(circle 2.7px at 88% 27%,#fff 96%,transparent),radial-gradient(circle 2.7px at 88% 73%,#fff 96%,transparent),radial-gradient(circle 2.7px at 50% 95%,#fff 96%,transparent),radial-gradient(circle 2.7px at 12% 73%,#fff 96%,transparent),radial-gradient(circle 2.7px at 12% 27%,#fff 96%,transparent),conic-gradient(from 0deg,#fbcfe8,#f472b6,#fff1f7,#f9a8d4,#ec4899,#fbcfe8)}
 .avw.fr-cosmos::before{animation-direction:reverse;background:conic-gradient(#312e81,#7c3aed,#0ea5e9,#312e81,#c026d3,#312e81)}
+/* --- новые рамки --- */
+.avw.fr-rubin{--frg:rgba(239,68,68,.55)}
+.avw.fr-rubin::before{background:conic-gradient(from 45deg,#7f1d1d,#dc2626,#ef4444,#fb7185,#ef4444,#dc2626,#7f1d1d)}
+.avw.fr-mint{--frg:rgba(45,212,191,.5)}
+.avw.fr-mint::before{background:conic-gradient(from 90deg,#a7f3d0,#2dd4bf,#06b6d4,#2dd4bf,#a7f3d0)}
+.avw.fr-ember{--frg:rgba(239,68,68,.6)}
+.avw.fr-ember::before{background:conic-gradient(from 180deg,#fde047,#fb923c,#ef4444,#991b1b,#ef4444,#fb923c,#fde047)}
+.avw.fr-rainbow{--frg:rgba(168,85,247,.5)}
+.avw.fr-rainbow::before{background:conic-gradient(from 0deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#3b82f6,#a855f7,#ec4899,#ef4444)}
+.avw.fr-matrix{--frg:rgba(34,197,94,.6)}
+.avw.fr-matrix::before{background:conic-gradient(from 270deg,#052e16,#22c55e,#86efac,#22c55e,#052e16)}
+.avw.fr-lavender{--frg:rgba(192,132,252,.5)}
+.avw.fr-lavender::before{background:conic-gradient(from 135deg,#f5d0fe,#c084fc,#a855f7,#c084fc,#f5d0fe)}
+.avw.fr-cyber{--frg:rgba(236,72,153,.55)}
+.avw.fr-cyber::before{background:conic-gradient(from 0deg,#ec4899,#3b82f6,#06b6d4,#ec4899)}
+.avw.fr-rosegold{--frg:rgba(251,113,133,.45)}
+.avw.fr-rosegold::before{background:conic-gradient(from 60deg,#fef3c7,#fda4af,#fb7185,#fda4af,#fef3c7)}
 @keyframes fr_spin{to{transform:rotate(360deg)}}
 /* эксклюзивные темы MAQW+ */
 .noanim body::after{animation:none!important}
@@ -2055,7 +2072,7 @@ async function getUser(id,age=Infinity){
 async function ent(c){
   if(c.type==="dm"){const o=(c.members||[]).find(x=>x!==uid)||uid;if(o===uid)return{name:"Избранное",icon:"bookmark",dm:1,self:1,id:o,u:SELF()};const u=await getUser(o,60000);return{name:u.name,avatar:u.avatar,dm:1,id:o,u}}
   return{name:c.title||"Без названия",avatar:c.avatar||"",id:c.id,icon:c.avatar?"":(c.type==="channel"?"megaphone":"users")}}
-function av(x,s=48,dot){const w=h("div","avw"),e=h("div","av");w.style.width=w.style.height=s+"px";e.style.fontSize=s*.4+"px";{const u0=x.u||x;if(!x.self&&u0.frame&&FRAMES[u0.frame])w.classList.add("fr","fr-"+u0.frame)}if(x.avatar&&avOk(x))e.style.backgroundImage="url("+x.avatar+")";else if(x.icon&&ICONS[x.icon])e.innerHTML=SV(x.icon);else e.textContent=x.icon||(x.name||"?")[0].toUpperCase();w.append(e);const u=x.u||x;if(dot&&u.lastSeen&&online(u))w.append(h("i","dot"));return w}
+function av(x,s=48,dot){const w=h("div","avw"),e=h("div","av");w.style.width=w.style.height=s+"px";e.style.fontSize=s*.4+"px";{const u0=x.u||x;if(!x.self&&u0.frame&&(FRAMES[u0.frame]||FRAMES_PLUS[u0.frame]))w.classList.add("fr","fr-"+u0.frame)}if(x.avatar&&avOk(x))e.style.backgroundImage="url("+x.avatar+")";else if(x.icon&&ICONS[x.icon])e.innerHTML=SV(x.icon);else e.textContent=x.icon||(x.name||"?")[0].toUpperCase();w.append(e);const u=x.u||x;if(dot&&u.lastSeen&&online(u))w.append(h("i","dot"));return w}
 function urow(u,sub){const r=h("div","row glass");r.append(av(u,50,true));const m=h("div","grow");m.append(nmEl(u,"b"),h("div","sub",sub));r.append(m);return r}
 
 /* ================= оверлеи ================= */
@@ -2952,7 +2969,25 @@ async function giveCoo(tid,on){
     toast(on?"Статус COO выдан":"Статус COO снят");drawList();if(cur&&cur.data)head();renderProfile();return true;
   }catch(e){toast("Ошибка: "+(e.code||e.message));return false}
 }
-const FRAMES={neon:"Неон",aurora:"Аврора",flame:"Пламя",ice:"Лёд",gold:"Золото",sakura:"Сакура",cosmos:"Космос"};
+const FRAMES={
+  neon:"Неон",
+  aurora:"Аврора",
+  flame:"Пламя",
+  ice:"Лёд",
+  rubin:"Рубин",
+  mint:"Мята",
+  ember:"Угли",
+  cyber:"Киберпанк",
+  rosegold:"Розовое золото"
+};
+const FRAMES_PLUS={
+  gold:"Золото",
+  sakura:"Сакура",
+  cosmos:"Космос",
+  rainbow:"Радуга",
+  matrix:"Матрица",
+  lavender:"Лаванда",
+};
 let BAN={};
 const ROSE=(()=>{const p=(r,i)=>{const a=i*Math.PI/12;return(12+r*Math.cos(a)).toFixed(2)+" "+(12+r*Math.sin(a)).toFixed(2)};let d="M"+p(9.6,0);for(let i=1;i<=23;i+=2)d+="Q"+p(12.4,i)+" "+p(9.6,i+1);return'<svg viewBox="0 0 24 24"><path fill="#2aabee" d="'+d+'Z"/><path d="M7.4 12.3l3.1 3.1 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'})();
 function chTick(id){if(VER[id]!=="ch")return"";const e=h("span","chtick");e.innerHTML=ROSE;e.title="Подтверждённый канал";return e}
@@ -3009,9 +3044,31 @@ function openStyle(){
   closeOv();
   const b=h("div","glass mdl col");b.append(h("h3","","Рамка аватара"));
   const pv=h("div","stpv");pv.append(av(prof,88),nmEl(prof,"b"));b.append(pv);
+  const on=plusOn(uid);
   const g=h("div","stg2");
-  const cell=(id,label)=>{const c=h("div","stc"+((prof.frame||"")===id?" on":"")),w=h("div","stic");w.append(av({...prof,frame:id||undefined,u:undefined},48));c.append(w,h("span","",label));c.onclick=async()=>{if(await uStyle("frame",id||null))openStyle()};return c};
-  g.append(cell("","Без рамки"));Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k])));b.append(g);
+  const cell=(id,label,plus)=>{
+    const c=h("div","stc"+((prof.frame||"")===id?" on":""));
+    const w=h("div","stic");
+    w.append(av({...prof,frame:id||undefined,u:undefined},48));
+    c.append(w,h("span","",label));
+    if(plus){
+      if(!on){const l=h("span","tlk");l.innerHTML=SV("lock");c.append(l);c.style.opacity=".72"}
+      c.onclick=()=>{
+        if(!on)return plusModal("Эксклюзивные рамки");
+        uStyle("frame",id||null).then(ok=>{if(ok)openStyle()});
+      };
+    } else {
+      c.onclick=async()=>{if(await uStyle("frame",id||null))openStyle()};
+    }
+    return c;
+  };
+  g.append(cell("","Без рамки",false));
+  Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k],false)));
+  b.append(g);
+  b.append(h("div","sub lbl","Эксклюзив MAQW+"));
+  const g2=h("div","stg2");
+  Object.keys(FRAMES_PLUS).forEach(k=>g2.append(cell(k,FRAMES_PLUS[k],true)));
+  b.append(g2);
   const ok=h("button","btn","Готово");ok.onclick=closeOv;b.append(ok);ov(b);
 }
 
