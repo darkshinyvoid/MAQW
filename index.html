@@ -5305,7 +5305,7 @@ function gInvite(id){
 }
 function gCard(room){const c=gC(h("div","","Приглашение в Games"),h("b","","Крестики-Нолики до 5 побед"),h("p"),gB("Принять вызов",e=>{e.stopPropagation();gJoin(room)},"go"));return c}
 /* ===== Испорченный телефон (коды комнат начинаются с «1») ===== */
-document.head.append(h("style","",`.tp{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tp>div{width:64px;font-size:12px;overflow:hidden;text-overflow:ellipsis}.tp .av,.tp .avw{margin:auto}
+document.head.append(h("style","",`.tlrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tlrow>div{width:64px;font-size:12px;overflow:hidden;text-overflow:ellipsis}.tlrow .av,.tlrow .avw{margin:auto}
 .tcv{width:100%;aspect-ratio:4/3;background:#fff;border-radius:18px;touch-action:none;display:block}.tim{width:100%;border-radius:18px;background:#fff}
 .gm .tc{width:34px;height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.6)}.gm .tc.on{outline:3px solid var(--a2);transform:scale(1.15)}.gm .tb.on{border:2px solid var(--tx);background:rgba(128,128,128,.45)}.gm .tb{padding:9px 12px}
 .gm button:disabled{opacity:.4}.gm input.ti{width:100%;margin:10px 0}.tal{animation:tal .5s both;margin-top:12px}@keyframes tal{from{opacity:0;transform:translateY(16px) scale(.96)}}
@@ -5342,7 +5342,7 @@ function tWatch(id){
   const entry=(c,r)=>((rows()["c"+c]||{})["r"+r]);
   const put=(c,r,v,u)=>rset(TR(id,`/d/g${d.s.n}/c${c}/r${r}`),{u,v});
   const who=u=>us[u]?.name||"Игрок";
-  const people=list=>{const w=h("div","tp");list.forEach(u=>{const x=h("div");x.append(av(us[u],48),h("span","",who(u)));w.append(x)});return w};
+  const people=list=>{const w=h("div","tlrow");list.forEach(u=>{const x=h("div");x.append(av(us[u],48),h("span","",who(u)));w.append(x)});return w};
   const show=(...x)=>gOpen().replaceChildren(gHead(()=>history.back()),...x);
 
   function lobby(ids){
@@ -5410,7 +5410,7 @@ function tWatch(id){
   }
 
   function browse(){
-    const {o}=d.s,tabs=h("div","tp"),list=[];
+    const {o}=d.s,tabs=h("div","tlrow"),list=[];
     o.forEach((u,k)=>{const b=gB("",()=>{tab=k;browse()},"tb"+(k===tab?" on":""));b.append(av(us[u],40));b.setAttribute("aria-label","Альбом: "+who(u));tabs.append(b)});
     const box=gC(h("h3","","Альбом: "+who(o[tab])));
     o.forEach((_,r)=>{const e=entry(tab,r);if(!e)return;list.push(e);box.append(item(tab,r))});
@@ -5473,7 +5473,7 @@ function painter(box){
     pid=e.pointerId;cv.setPointerCapture(pid);last=p;line(p,p)};
   cv.onpointermove=e=>{if(e.pointerId!==pid)return;const p=pt(e);line(last,p);last=p};
   cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===pid)pid=null};
-  const pal=h("div","tp"),tools=h("div","tp"),sizes=h("div","tp");pal.style.margin=tools.style.margin=sizes.style.margin="10px 0";
+  const pal=h("div","tlrow"),tools=h("div","tlrow"),sizes=h("div","tlrow");pal.style.margin=tools.style.margin=sizes.style.margin="10px 0";
   const mark=(row,b)=>{[...row.children].forEach(c=>c.classList.remove("on"));b.classList.add("on")};
   TCOL.forEach((c,i)=>{const b=gB("",()=>{color=c;mark(pal,b)},"tc"+(i?"":" on"));b.style.background=c;b.setAttribute("aria-label","Цвет "+c);pal.append(b)});
   [["b","Кисть","tbrush"],["e","Ластик","eraser"],["f","Заливка","tbucket"]].forEach(([k,t,ic],i)=>{const b=tBtn(ic,t,()=>{tool=k;mark(tools,b)},"tb"+(i?"":" on"));tools.append(b)});
