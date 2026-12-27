@@ -1903,7 +1903,7 @@ function showBack(){
 
 /* ===== смена юзернейма ===== */
 async function changeUsername(nu){
-  if(nu==="gamesbot")throw new Error("taken");
+  if(nu==="gamesbot"||nu==="ai_bot")throw new Error("taken");
   const old=prof.username;
   await runTransaction(db,async t=>{
     const r=doc(db,"usernames",nu);
@@ -1998,7 +1998,7 @@ E("sw").onclick=()=>setMode(mode==="reg"?"login":"reg");
 async function reg(em,pw){
   const un=E("un").value.trim().replace(/^@/,"").toLowerCase(),nm=E("nm").value.trim();
   if(!/^[a-z0-9_]{3,20}$/.test(un))throw"Юзернейм: 3–20 символов, латиница, цифры и _";
-  if(un==="gamesbot")throw"Юзернейм @gamesbot занят ботом";
+  if(un==="gamesbot")throw"Юзернейм @gamesbot занят ботом";if(un==="ai_bot")throw"Юзернейм @ai_bot занят ботом";
   registering=true;let c;
   try{c=await createUserWithEmailAndPassword(auth,em,pw)}catch(e){registering=false;throw e}
   try{
@@ -5470,4 +5470,20 @@ const tHub=gHub;gHub=function(n=0){tHub(n);if(n===0){const pv=h("div","gg gpv");
   gOpen().lastChild.append(gC(h("h3","","Испорченный телефон • 2–5 игроков"),h("p","sub","Gartic Phone: пишите, рисуйте и угадывайте по кругу."),pv,h("p","sub","В конце смотрите, во что превратилась фраза."),gB("Создать лобби",tCreate,"go")))}};
 const tJ=gJoin;gJoin=async function(code){const id=String(code||"").trim().toUpperCase();return TI(id)&&id.length===6?tJoin(id):tJ(code)};
 const tC=gCard;gCard=function(room){return TI(room)?gC(h("div","","Приглашение в Games"),h("b","","Испорченный телефон"),h("p"),gB("Присоединиться",e=>{e.stopPropagation();gJoin(room)},"go")):tC(room)};
+/* ===== MAQW AI (@ai_bot): заглушка ===== */
+let aiEl=null;
+function aiClose(){aiEl?.remove();aiEl=null}
+addEventListener("popstate",()=>{if(aiEl)aiClose()});
+function aiIcon(){const d=h("div","gbi");d.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M22 6c2 11 6 15 17 18-11 3-15 7-17 18-2-11-6-15-17-18C16 21 20 17 22 6Z"/><circle cx="38" cy="10" r="4" fill="#fff"/><circle cx="39" cy="39" r="3" fill="#fff"/></svg>';return d}
+function aiName(){const n=h("b","","MAQW AI "),t=h("span","chtick");t.innerHTML=ROSE;n.append(t);return n}
+function aiOpen(){
+  if(aiEl)return;closeOv();if(cur)closeChat();
+  aiEl=h("div","gm");aiEl.style.zIndex=(+getComputedStyle(E("ov")).zIndex||50)-1;
+  const root=h("div"),head=h("div","gr"),title=h("div","f");title.append(aiName(),h("div","sub","@ai_bot"));head.append(gB("‹",()=>history.back()),title,aiIcon());
+  root.append(head,gC(h("h3","","эаоаоыоо, возможно когда-нибудь будээ")));aiEl.append(root);document.body.append(aiEl);history.pushState({ai:1},"");
+}
+function aiRow(){const r=h("div","row glass"),m=h("div","grow");m.append(aiName(),h("div","sub","@ai_bot · ИИ-помощник"));r.append(aiIcon(),m);r.onclick=aiOpen;return r}
+const aiHit=q=>!q||"maqw ai @ai_bot ии бот нейросеть".includes(q.toLowerCase());
+const aiDL=drawList;drawList=function(){aiDL();const box=E("chatlist"),q=E("cs").value.trim();if((flt==="bot"||q)&&aiHit(q)){box.querySelector(":scope>.empty")?.remove();box.prepend(aiRow())}};
+const aiDS=doSearch;doSearch=async function(){await aiDS();const q=E("q").value.trim();if(q.length>1&&aiHit(q)){E("found").querySelector(".empty")?.remove();E("found").prepend(aiRow())}};
 </script></body></html>
