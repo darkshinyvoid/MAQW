@@ -4441,7 +4441,7 @@ function storyEditor(file){
           const buf=mus?await ac.decodeAudioData(await mus.file.arrayBuffer()):null;
           let r;
           for(const q of [1,.6]){
-            r=await recClip(file,{W:480,H:854,max:len,start:a,audio:has?{ac,orig:useOrig,buf,vol:mus?mus.el.volume:0}:null,filter:STF[st.f][1],post:g=>paint(g,480,854),bps:Math.floor((Math.min(900000,5e6/len)-(has?24000:0))*q),onP:p=>ok.textContent=p+"%"});
+            r=await recClip(file,{W:360,H:640,max:len,start:a,audio:has?{ac,orig:useOrig,buf,vol:mus?mus.el.volume:0}:null,filter:STF[st.f][1],post:g=>paint(g,360,640),bps:Math.floor((Math.min(900000,5e6/len)-(has?24000:0))*q),onP:p=>ok.textContent=p+"%"});
             if(r.data.length<=950000)break;
           }
           if(r.data.length>950000)throw new Error("видео слишком тяжёлое, выбери другой отрезок");
@@ -4463,32 +4463,63 @@ async function storyImg(img,f){
   if(d.length>700000)throw new Error("фото слишком тяжёлое");return{d,w,h:hh};
 }
 async function recClip(file,o){
-  const url=URL.createObjectURL(file),v=document.createElement("video");
-  v.src=url;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
-  for(let n=0;;n++){
-    try{await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error("не удалось открыть видео (код "+(v.error&&v.error.code)+")"));if(n)v.load()});break}
-    catch(e){if(n>=2){URL.revokeObjectURL(url);throw e}await new Promise(r=>setTimeout(r,600))}
+  const url=URL.createObjectURL(file),v=document.createElement("video"),au=o.audio,srcs=[],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  let alive=true;
+  v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+  /* элемент в документе, иначе телефон может остановить «невидимое» видео */
+  v.style.cssText="position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none";document.body.append(v);
+  try{
+    for(let n=0;;n++){
+      try{await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error("не удалось открыть видео (код "+(v.error&&v.error.code)+")"));if(n)v.load();else v.src=url});break}
+      catch(e){if(n>=2)throw e;await sleep(600)}
+    }
+    await fixDur(v);
+    const start=o.start||0,max=Math.min(o.max,isFinite(v.duration)&&v.duration>0?v.duration-start:o.max),W=o.W,H=o.H,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    const x=cv.getContext("2d"),stream=cv.captureStream&&cv.captureStream(30);
+    /* звук берётся прямо из файла, а не из видеоэлемента: так видео не подвисает */
+    if(au){
+      const add=(buf,vol,loop,off)=>{const node=au.ac.createBufferSource(),g=au.ac.createGain();node.buffer=buf;node.loop=loop;g.gain.value=vol;node.connect(g).connect(out);srcs.push({node,off})},out=au.ac.createMediaStreamDestination();
+      if(au.orig){try{add(await au.ac.decodeAudioData(await file.arrayBuffer()),1,false,start)}catch{toast("Звук из этого видео извлечь не удалось")}}
+      if(au.buf)add(au.buf,au.vol,true,0);
+      if(srcs.length&&stream)out.stream.getAudioTracks().forEach(k=>stream.addTrack(k));
+    }
+    const mime=(srcs.length?["video/webm;codecs=vp8,opus","video/webm","video/mp4"]:["video/webm;codecs=vp8","video/webm","video/mp4"]).find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m));
+    if(!mime||!stream)throw new Error("браузер не умеет записывать видео");
+    const vw=v.videoWidth,vh=v.videoHeight,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc;
+    const frame=()=>{if(v.readyState<2)return;try{if(o.filter&&"filter" in x)x.filter=o.filter;x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);x.filter="none";o.post&&o.post(x)}catch{}};
+    const draw=()=>{if(!alive)return;frame();requestAnimationFrame(draw)};
+    if(start>0)await new Promise(r=>{v.onseeked=r;v.currentTime=start;setTimeout(r,2000)});
+    if(au)await au.ac.resume();
+    await v.play();
+    /* запись начинается только когда видео реально пошло */
+    const from=v.currentTime;
+    for(let n=0;v.currentTime<=from&&!v.ended;n++){if(n>100)throw new Error("телефон не смог проиграть видео");await sleep(50)}
+    const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:o.bps,...(srcs.length?{audioBitsPerSecond:24000}:{})}),ch=[];
+    rec.ondataavailable=e=>e.data&&e.data.size&&ch.push(e.data);const done=new Promise(r=>{rec.onstop=r});
+    draw();rec.start(200);
+    srcs.forEach(s=>s.node.start(0,s.off?v.currentTime:0));
+    let last=v.currentTime,stall=0;
+    while(v.currentTime<start+max-.04&&!v.ended){
+      await sleep(50);
+      const now=v.currentTime;
+      if(now===last){
+        stall+=50;
+        if(stall>=300&&rec.state==="recording"){rec.pause();au&&au.ac.suspend()}
+        if(stall>6000)throw new Error("видео зависло при обработке, попробуй ещё раз");
+      }else{
+        stall=0;last=now;
+        if(rec.state==="paused"){rec.resume();au&&au.ac.resume()}
+      }
+      o.onP&&o.onP(Math.min(99,Math.max(0,Math.round((now-start)/max*100))));
+    }
+    const len=Math.max(.5,Math.min(max,v.currentTime-start));
+    if(rec.state==="paused")rec.resume();
+    rec.stop();await done;
+    const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(new Blob(ch,{type:mime.split(";")[0]}))});
+    return{data,w:W,h:H,dur:Math.round(len*1000)};
+  }finally{
+    alive=false;srcs.forEach(s=>{try{s.node.stop()}catch{}});v.pause();v.remove();URL.revokeObjectURL(url);
   }
-  await fixDur(v);
-  const start=o.start||0,dur=Math.min(o.max,isFinite(v.duration)&&v.duration>0?v.duration-start:o.max),W=o.W,H=o.H,cv=document.createElement("canvas");cv.width=W;cv.height=H;
-  const x=cv.getContext("2d"),au=o.audio,mime=[...(au?["video/webm;codecs=vp8,opus","video/webm;codecs=vp9,opus"]:[]),"video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm","video/mp4"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
-  if(!mime||!cv.captureStream)throw new Error("браузер не умеет записывать видео");
-  const vw=v.videoWidth,vh=v.videoHeight,sc=Math.max(W/vw,H/vh),dw=vw*sc,dh=vh*sc;let alive=true;
-  const draw=()=>{if(!alive)return;try{if(o.filter&&"filter" in x)x.filter=o.filter;x.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);x.filter="none";o.post&&o.post(x)}catch{}requestAnimationFrame(draw)};
-  const stream=cv.captureStream(30);let bgm=null;
-  if(au){const out=au.ac.createMediaStreamDestination();
-    if(au.orig){v.muted=v.defaultMuted=false;au.ac.createMediaElementSource(v).connect(out)}
-    if(au.buf){const g=au.ac.createGain();g.gain.value=au.vol;bgm=au.ac.createBufferSource();bgm.buffer=au.buf;bgm.loop=true;bgm.connect(g).connect(out)}
-    out.stream.getAudioTracks().forEach(k=>stream.addTrack(k))}
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:o.bps,...(au?{audioBitsPerSecond:24000}:{})}),ch=[];
-  rec.ondataavailable=e=>e.data&&e.data.size&&ch.push(e.data);const done=new Promise(r=>{rec.onstop=r});
-  try{v.currentTime=start}catch{}
-  await new Promise(r=>{const f=()=>{v.removeEventListener("seeked",f);r()};v.addEventListener("seeked",f);setTimeout(r,500)});
-  requestAnimationFrame(draw);rec.start(200);await v.play();bgm&&bgm.start();const t0=Date.now();
-  const tk=setInterval(()=>o.onP&&o.onP(Math.min(99,Math.round((Date.now()-t0)/(dur*1000)*100))),150);
-  await new Promise(r=>setTimeout(r,dur*1000));clearInterval(tk);alive=false;rec.stop();v.pause();await done;URL.revokeObjectURL(url);
-  const data=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=rej;fr.readAsDataURL(new Blob(ch,{type:mime.split(";")[0]}))});
-  return{data,w:W,h:H,dur:Math.round(dur*1000)};
 }
 async function storyPost(m,hours){
   if(!plusOn(uid))return plusModal("Истории");
