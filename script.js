@@ -1542,7 +1542,6 @@ const FRAMES_PLUS={
   lavender:"Лаванда",
 };
 const FONTS={
-  "":"Обычный",
   pixel:"Пиксельный",
   round:"Круглый",
   fun:"Весёлый",
@@ -1552,7 +1551,8 @@ const FONTS={
   gothic:"Готика",
   angles:"Углы",
   fridge:"Холодильник",
-  crooked:"Кривой"
+  crooked:"Кривой",
+  cartoon:"Мультяшный",
 };
 const FONT_CSS={
   pixel:'"MQ Pixel", monospace',
@@ -1564,7 +1564,8 @@ const FONT_CSS={
   gothic:'"MQ Gothic", serif',
   angles:'"MQ Angles", sans-serif',
   fridge:'"MQ Fridge", monospace',
-  crooked:'"MQ Crooked", sans-serif'
+  crooked:'"MQ Crooked", sans-serif',
+  cartoon:'"MQ Cartoon", sans-serif'
 };
 let BAN={};
 const ROSE=(()=>{const p=(r,i)=>{const a=i*Math.PI/12;return(12+r*Math.cos(a)).toFixed(2)+" "+(12+r*Math.sin(a)).toFixed(2)};let d="M"+p(9.6,0);for(let i=1;i<=23;i+=2)d+="Q"+p(12.4,i)+" "+p(9.6,i+1);return'<svg viewBox="0 0 24 24"><path fill="#2aabee" d="'+d+'Z"/><path d="M7.4 12.3l3.1 3.1 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'})();
@@ -1624,7 +1625,7 @@ async function uStyle(key,val){
 
 function openStyle(){
   closeOv();
-  const b=h("div","glass mdl col frm");b.append(h("h3","","Украшения аватара"));
+  const b=h("div","glass mdl col frm");b.append(h("h3","","Украшения профиля"));
   const on=plusOn(uid);
   const show=h("div","frshow");
   const big=av(prof,68);
@@ -1702,7 +1703,7 @@ function openStyle(){
     gFrame1,
     h("div","frsec","✦ Эксклюзив MAQW+"),
     gFrame2,
-    h("div","frsec","Шрифт ника · ✦ MAQW+"),
+    h("div","frsec","Шрифт имени · ✦ MAQW+"),
     gFont
   );
   b.append(sc,ok);

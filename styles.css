@@ -18,6 +18,7 @@
 @font-face{font-family:"MQ Angles";src:url("fonts/StiffStaff-Heavy.otf") format("opentype");font-display:swap}
 @font-face{font-family:"MQ Fridge";src:url("fonts/Holodilnik_1.1.ttf") format("truetype");font-display:swap}
 @font-face{font-family:"MQ Crooked";src:url("fonts/Boris_HSEFonts_Gernik.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"MQ Cartoon";src:url("fonts/CartonSixRUS-Regular.ttf") format("truetype");font-display:swap;}
 
 [data-theme=ocean]{--a1:#7dd3fc;--a2:#0ea5e9;--a3:#6366f1;--bg0:#060d1a;--g1:rgba(14,165,233,.42);--g2:rgba(99,102,241,.22);--g3:rgba(3,105,161,.4);--tx:#eaf6ff;--mu:#8fb0cc;--bd:rgba(125,211,252,.16);--c1:rgba(16,32,58,.92);--c2:rgba(8,18,34,.92);--lq:rgba(10,24,46,.62);--lqs:rgba(10,24,46,.97);--in1:#12304f;--in2:#0b1d33;--ring:#08142a}
 [data-theme=sunset]{--a1:#fdba74;--a2:#f97316;--a3:#ec4899;--bg0:#12070a;--g1:rgba(249,115,22,.36);--g2:rgba(236,72,153,.25);--g3:rgba(127,29,29,.42);--tx:#fff1ea;--mu:#c9a193;--bd:rgba(253,186,116,.18);--c1:rgba(52,24,28,.92);--c2:rgba(28,12,16,.92);--lq:rgba(40,16,20,.62);--lqs:rgba(40,16,20,.97);--in1:#3b1c20;--in2:#26100f;--ring:#1c0c0e}
@@ -1715,13 +1716,14 @@ html body #cx#cx .cx-p.cx-p.hascr>div.crp{border-bottom:1px solid rgba(196,181,2
 /* ===== превью шрифта в карточке украшений ===== */
 .fric.fnt{display:grid;place-items:center;height:48px;padding:0 4px;overflow:hidden}
 .fnt-pv{font-size:17px;font-weight:700;line-height:1.2;color:var(--tx);display:block;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.frc[data-font="pixel"] .fnt-pv{font-family:"MQ Pixel",monospace;letter-spacing:.04em;font-size:15px}
+.frc[data-font="pixel"] .fnt-pv{font-family:"MQ Pixel",monospace;letter-spacing:-.1em;font-size:15px}
 .frc[data-font="round"] .fnt-pv{font-family:"MQ Round",sans-serif;font-size:16px}
 .frc[data-font="fun"] .fnt-pv{font-family:"MQ Fun",cursive;font-size:14px}
 .frc[data-font="andrey"] .fnt-pv{font-family:"MQ Andrey",sans-serif;font-size:17px;letter-spacing:.02em}
 .frc[data-font="beauty"] .fnt-pv{font-family:"MQ Beauty",cursive;font-size:18px}
-.frc[data-font="gta"] .fnt-pv{font-family:"MQ GTA",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.frc[data-font="gta"] .fnt-pv{font-family:"MQ GTA",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:18px}
 .frc[data-font="gothic"] .fnt-pv{font-family:"MQ Gothic",serif;font-size:18px}
 .frc[data-font="angles"] .fnt-pv{font-family:"MQ Angles",sans-serif;font-size:14px}
 .frc[data-font="fridge"] .fnt-pv{font-family:"MQ Fridge",monospace;font-size:15px}
 .frc[data-font="crooked"] .fnt-pv{font-family:"MQ Crooked",sans-serif;font-size:17px}
+.frc[data-font="cartoon"] .fnt-pv{font-family:"MQ Cartoon",sans-serif;font-size:17px}
