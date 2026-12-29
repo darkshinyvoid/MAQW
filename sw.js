@@ -1,5 +1,5 @@
 /* MAQW service worker: оболочка приложения работает офлайн, обновляется сама */
-const VER = "maqw-v4";
+const VER = "maqw-v10";
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const SHELL = [
 self.addEventListener("install", e => {
   e.waitUntil(
     caches.open(VER)
-      .then(c => Promise.allSettled(SHELL.map(u => c.add(u))))
+      .then(c => Promise.allSettled(SHELL.map(u => c.add(new Request(u, { cache: "reload" })))))
       .then(() => self.skipWaiting())
   );
 });
@@ -38,10 +38,12 @@ self.addEventListener("fetch", e => {
   // Страница: сначала сеть (чтобы видеть обновления), если нет сети — кэш
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req).then(r => {
-        const copy = r.clone();
-        caches.open(VER).then(c => c.put("./index.html", copy));
-        return r;
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(r => {
+        if (r.ok) {
+          const copy = r.clone();
+          caches.open(VER).then(c => c.put("./index.html", copy));
+        }
+        return r.redirected ? Response.redirect(r.url) : r;
       }).catch(() => caches.match("./index.html").then(r => r || caches.match("./")))
     );
     return;
