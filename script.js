@@ -1552,7 +1552,7 @@ const FONTS={
   angles:"Углы",
   fridge:"Холодильник",
   crooked:"Кривой",
-  cartoon:"Мультяшный",
+  // cartoon:"Мультяшный",
 };
 const FONT_CSS={
   pixel:'"MQ Pixel", monospace',
@@ -1703,7 +1703,7 @@ function openStyle(){
     gFrame1,
     h("div","frsec","✦ Эксклюзив MAQW+"),
     gFrame2,
-    h("div","frsec","Шрифт имени · ✦ MAQW+"),
+    h("div","frsec","Шрифт имени • ✦ MAQW+"),
     gFont
   );
   b.append(sc,ok);
