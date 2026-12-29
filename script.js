@@ -1541,6 +1541,31 @@ const FRAMES_PLUS={
   matrix:"Матрица",
   lavender:"Лаванда",
 };
+const FONTS={
+  "":"Обычный",
+  pixel:"Пиксельный",
+  round:"Круглый",
+  fun:"Весёлый",
+  andrey:"Андрей",
+  beauty:"Красивый",
+  gta:"ГТА",
+  gothic:"Готика",
+  angles:"Углы",
+  fridge:"Холодильник",
+  crooked:"Кривой"
+};
+const FONT_CSS={
+  pixel:'"MQ Pixel", monospace',
+  round:'"MQ Round", sans-serif',
+  fun:'"MQ Fun", cursive',
+  andrey:'"MQ Andrey", sans-serif',
+  beauty:'"MQ Beauty", cursive',
+  gta:'"MQ GTA", sans-serif',
+  gothic:'"MQ Gothic", serif',
+  angles:'"MQ Angles", sans-serif',
+  fridge:'"MQ Fridge", monospace',
+  crooked:'"MQ Crooked", sans-serif'
+};
 let BAN={};
 const ROSE=(()=>{const p=(r,i)=>{const a=i*Math.PI/12;return(12+r*Math.cos(a)).toFixed(2)+" "+(12+r*Math.sin(a)).toFixed(2)};let d="M"+p(9.6,0);for(let i=1;i<=23;i+=2)d+="Q"+p(12.4,i)+" "+p(9.6,i+1);return'<svg viewBox="0 0 24 24"><path fill="#2aabee" d="'+d+'Z"/><path d="M7.4 12.3l3.1 3.1 6-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'})();
 function chTick(id){if(VER[id]!=="ch")return"";const e=h("span","chtick");e.innerHTML=ROSE;e.title="Подтверждённый канал";return e}
@@ -1582,7 +1607,10 @@ function rxSettings(c){
   b.append(ok);ov(b);
 }
 function nmEl(u,tag,cls){
-  const e=h(tag||"b",(cls?cls+" ":"")+"nm");e.append(h("span","nt",u.name||""));
+  const e=h(tag||"b",(cls?cls+" ":"")+"nm");
+  const nt=h("span","nt",u.name||"");
+  if(u.font && FONT_CSS[u.font]) nt.style.fontFamily=FONT_CSS[u.font];
+  e.append(nt);
   const bg=bdgGroup(u.id);if(bg)e.append(bg);
   return e;
 }
@@ -1595,37 +1623,89 @@ async function uStyle(key,val){
 }
 function openStyle(){
   closeOv();
-  const b=h("div","glass mdl col frm");b.append(h("h3","","Рамка аватара"));
-  const on=plusOn(uid),show=h("div","frshow"),big=av(prof,68),tag=h("div","frtag"),cells=new Map();
-  show.append(big,nmEl(prof,"h3"));const pl=plusLbl(uid);if(pl)show.append(pl);show.append(tag);b.append(show);
-  /* меняются только классы и подпись: окно не пересоздаётся и не прыгает */
-  const paint=id=>{
+  const b=h("div","glass mdl col frm");b.append(h("h3","","Украшения аватара"));
+  const on=plusOn(uid);
+  const show=h("div","frshow");
+  const big=av(prof,68);
+  const nmH3=nmEl(prof,"h3");
+  const ntSpan=nmH3.querySelector(".nt");
+  const tagFrame=h("div","frtag");
+  const tagFont=h("div","frtag");
+  show.append(big,nmH3);
+  const pl=plusLbl(uid);if(pl)show.append(pl);
+  show.append(tagFrame,tagFont);
+  b.append(show);
+
+  /* --- рамки --- */
+  const cellsFrame=new Map();
+  const paintFrame=id=>{
     big.classList.remove(...[...big.classList].filter(c=>c==="fr"||c.startsWith("fr-")));
     if(id)big.classList.add("fr","fr-"+id);
-    show.style.setProperty("--glow",(id&&getComputedStyle(big).getPropertyValue("--frg").trim())||"rgba(139,92,246,.25)");
-    tag.textContent=!id?"Без рамки":"Рамка: "+(FRAMES[id]||FRAMES_PLUS[id]||id)+(FRAMES_PLUS[id]?" • Эксклюзив MAQW+":"");
-    cells.forEach((c,k)=>{c.classList.toggle("on",k===id);c.setAttribute("aria-pressed",k===id)});
+    show.style.setProperty("--glow",(id && getComputedStyle(big).getPropertyValue("--frg").trim())||"rgba(139,92,246,.25)");
+    tagFrame.textContent=!id?"Без рамки":"Рамка: "+(FRAMES[id]||FRAMES_PLUS[id]||id)+(FRAMES_PLUS[id]?" • Эксклюзив MAQW+":"");
+    cellsFrame.forEach((c,k)=>{c.classList.toggle("on",k===id);c.setAttribute("aria-pressed",k===id)});
   };
-  let want=prof.frame||"",queue=Promise.resolve();
-  const cell=(id,label,plus)=>{
+  let wantFrame=prof.frame||"",queueFrame=Promise.resolve();
+  const cellFrame=(id,label,plus)=>{
     const c=h("button","frc");c.type="button";c.title=label;
     const w=h("div","fric");w.append(av({...prof,frame:id||undefined,u:undefined},42));
-    if(plus&&!on){const l=h("span","frlk");l.innerHTML=SV("lock");w.append(l)}
-    c.append(w,h("span","frnm",label));cells.set(id,c);
+    if(plus && !on){const l=h("span","frlk");l.innerHTML=SV("lock");w.append(l)}
+    c.append(w,h("span","frnm",label));cellsFrame.set(id,c);
     c.onclick=()=>{
-      if(plus&&!on)return plusModal("Эксклюзивные рамки");
-      want=id;paint(id);
-      /* сохраняем по очереди, чтобы быстрые нажатия не перепутались */
-      queue=queue.then(async()=>{if(id!==want)return;if(!await uStyle("frame",id||null)&&id===want){want=prof.frame||"";paint(want)}});
+      if(plus && !on)return plusModal("Эксклюзивные рамки");
+      wantFrame=id;paintFrame(id);
+      queueFrame=queueFrame.then(async()=>{if(id!==wantFrame)return;if(!await uStyle("frame",id||null) && id===wantFrame){wantFrame=prof.frame||"";paintFrame(wantFrame)}});
     };
     return c;
   };
-  const g=h("div","frgrid");g.append(cell("","Без рамки",false));
-  Object.keys(FRAMES).forEach(k=>g.append(cell(k,FRAMES[k],false)));
-  const g2=h("div","frgrid");Object.keys(FRAMES_PLUS).forEach(k=>g2.append(cell(k,FRAMES_PLUS[k],true)));
+
+  /* --- шрифты --- */
+  const cellsFont=new Map();
+  const paintFont=id=>{
+    ntSpan.style.fontFamily=(id && FONT_CSS[id]) || "";
+    tagFont.textContent=!id?"Обычный шрифт":"Шрифт: "+(FONTS[id]||id);
+    cellsFont.forEach((c,k)=>{c.classList.toggle("on",k===id);c.setAttribute("aria-pressed",k===id)});
+  };
+  let wantFont=prof.font||"",queueFont=Promise.resolve();
+  const cellFont=(id,label)=>{
+    const c=h("button","frc");c.type="button";c.title=label;
+    if(id)c.dataset.font=id;
+    const w=h("div","fric fnt");
+    const pv=h("span","fnt-pv",(prof.name||"Ник").slice(0,14));
+    w.append(pv);
+    c.append(w,h("span","frnm",label));cellsFont.set(id,c);
+    c.onclick=()=>{
+      wantFont=id;paintFont(id);
+      queueFont=queueFont.then(async()=>{if(id!==wantFont)return;if(!await uStyle("font",id||null) && id===wantFont){wantFont=prof.font||"";paintFont(wantFont)}});
+    };
+    return c;
+  };
+
+  /* --- сборка --- */
+  const gFrame1=h("div","frgrid");
+  gFrame1.append(cellFrame("","Без рамки",false));
+  Object.keys(FRAMES).forEach(k=>gFrame1.append(cellFrame(k,FRAMES[k],false)));
+  const gFrame2=h("div","frgrid");
+  Object.keys(FRAMES_PLUS).forEach(k=>gFrame2.append(cellFrame(k,FRAMES_PLUS[k],true)));
+
+  const gFont=h("div","frgrid");
+  gFont.append(cellFont("","Обычный"));
+  Object.keys(FONTS).forEach(k=>{if(k)gFont.append(cellFont(k,FONTS[k]))});
+
   const ok=h("button","frok","Готово");ok.type="button";ok.onclick=closeOv;
-  const sc=h("div","frsc");sc.append(g,h("div","frsec","✦ Эксклюзив MAQW+"),g2);b.append(sc,ok);
-  ov(b,"frmo");paint(want);
+  const sc=h("div","frsc");
+  sc.append(
+    h("div","frsec","Рамка"),
+    gFrame1,
+    h("div","frsec","✦ Эксклюзив MAQW+"),
+    gFrame2,
+    h("div","frsec","Шрифт ника"),
+    gFont
+  );
+  b.append(sc,ok);
+  ov(b,"frmo");
+  paintFrame(wantFrame);
+  paintFont(wantFont);
 }
 
 /* ===== владелец: выдача галочек ===== */
