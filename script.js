@@ -1621,6 +1621,7 @@ async function uStyle(key,val){
     cache[uid]=prof;renderProfile();buildSettings();drawList();return true;
   }catch(e){toast("Ошибка: "+(e.code||e.message));return false}
 }
+
 function openStyle(){
   closeOv();
   const b=h("div","glass mdl col frm");b.append(h("h3","","Украшения аватара"));
@@ -1667,14 +1668,16 @@ function openStyle(){
     cellsFont.forEach((c,k)=>{c.classList.toggle("on",k===id);c.setAttribute("aria-pressed",k===id)});
   };
   let wantFont=prof.font||"",queueFont=Promise.resolve();
-  const cellFont=(id,label)=>{
+  const cellFont=(id,label,plus)=>{
     const c=h("button","frc");c.type="button";c.title=label;
     if(id)c.dataset.font=id;
     const w=h("div","fric fnt");
     const pv=h("span","fnt-pv",(prof.name||"Ник").slice(0,14));
+    if(plus && !on){const l=h("span","frlk");l.innerHTML=SV("lock");w.append(l)}
     w.append(pv);
     c.append(w,h("span","frnm",label));cellsFont.set(id,c);
     c.onclick=()=>{
+      if(plus && !on)return plusModal("Шрифты ника");
       wantFont=id;paintFont(id);
       queueFont=queueFont.then(async()=>{if(id!==wantFont)return;if(!await uStyle("font",id||null) && id===wantFont){wantFont=prof.font||"";paintFont(wantFont)}});
     };
@@ -1689,8 +1692,8 @@ function openStyle(){
   Object.keys(FRAMES_PLUS).forEach(k=>gFrame2.append(cellFrame(k,FRAMES_PLUS[k],true)));
 
   const gFont=h("div","frgrid");
-  gFont.append(cellFont("","Обычный"));
-  Object.keys(FONTS).forEach(k=>{if(k)gFont.append(cellFont(k,FONTS[k]))});
+  gFont.append(cellFont("","Обычный",false));
+  Object.keys(FONTS).forEach(k=>{if(k)gFont.append(cellFont(k,FONTS[k],true))});
 
   const ok=h("button","frok","Готово");ok.type="button";ok.onclick=closeOv;
   const sc=h("div","frsc");
@@ -1699,7 +1702,7 @@ function openStyle(){
     gFrame1,
     h("div","frsec","✦ Эксклюзив MAQW+"),
     gFrame2,
-    h("div","frsec","Шрифт ника"),
+    h("div","frsec","Шрифт ника · ✦ MAQW+"),
     gFont
   );
   b.append(sc,ok);
@@ -3904,7 +3907,7 @@ function renderProfile(){
   const a=av(u,120);a.classList.add("hav");a.onclick=()=>u.avatar&&viewImg(u.avatar);
   hero.append(bw,a,nmEl(u,"h1"),...(plusLbl(u.id)?[plusLbl(u.id)]:[]),h("div","st2 on","в сети"));
   const pa=h("div","pact"),pb=(ic,t,f)=>{const x=h("button","pab");x.append(mkI(ic),h("div","",t));x.onclick=f;pa.append(x)};
-  pb("camera","Фото",()=>pickImg(f=>setImg("avatar",f)));pb("edit","Изменить",editProfile);pb("sparkle","Рамка",openStyle);pb("settings","Настройки",()=>tab("settings"));
+  pb("camera","Фото",()=>pickImg(f=>setImg("avatar",f)));pb("edit","Изменить",editProfile);pb("sparkle","Украшения",openStyle);pb("settings","Настройки",()=>tab("settings"));
   const ic=h("div","icard glass"),row=(v,l,f)=>{const r=h("div","irow");r.append(h("b","",v),h("div","sub",l));if(f)r.onclick=f;ic.append(r)};
   row(u.bio||"Не указано","О себе",editProfile);
   row("@"+u.username,"Юзернейм · нажми, чтобы скопировать",()=>copyTxt("@"+u.username));
