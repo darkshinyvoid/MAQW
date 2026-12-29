@@ -1527,8 +1527,6 @@ const FRAMES={
   aurora:"Аврора",
   flame:"Пламя",
   ice:"Лёд",
-  rubin:"Рубин",
-  mint:"Мята",
   ember:"Угли",
   cyber:"Киберпанк",
   rosegold:"Розовое золото"
@@ -1540,6 +1538,8 @@ const FRAMES_PLUS={
   rainbow:"Радуга",
   matrix:"Матрица",
   lavender:"Лаванда",
+  rubin:"Рубин",
+  mint:"Мята",
 };
 const FONTS={
   pixel:"Пиксельный",
