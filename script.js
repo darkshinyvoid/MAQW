@@ -2565,11 +2565,12 @@ function pgPlus(){page("MAQW+",b=>{
    ["lines","linear-gradient(135deg,#a78bfa,#6366f1)","Расшифровка","Голосовые становятся текстом"],
    ["play","linear-gradient(135deg,#fb7185,#e11d48)","Истории","Публикуй фото и видео"],
    ["lock","linear-gradient(135deg,#94a3b8,#475569)","Режим призрака","Тебя не видно и не слышно"],
-   ["palette","linear-gradient(135deg,#fbbf24,#f97316)","Темы и конструктор","6 эксклюзивных и своя"],
+   ["palette", "linear-gradient(135deg,#fbbf24,#f97316)", "Темы и конструктор", "6 эксклюзивных и своя"],
+   ["fmt","linear-gradient(135deg,#c084fc,#7c3aed)","Украшения профиля","Рамки аватара и шрифты имени"],
    ["image","linear-gradient(135deg,#34d399,#059669)","Свои реакции","До 5 из твоих фото"],
    ["smile","linear-gradient(135deg,#f0abfc,#c026d3)","Свои эмодзи","До 8 прямо в тексте"],
    ["sparkle","linear-gradient(135deg,#818cf8,#d946ef)","Значок MAQW+","Рядом с твоим именем"]].forEach(([ic,gr,t,d],n)=>{
-    const cat={0:"Общение",4:"Оформление",7:"Статус"}[n];if(cat)grid.append(h("div","plcat",cat),grp=h("div","plgrp"));
+    const cat={0:"Общение",4:"Оформление",8:"Статус"}[n];if(cat)grid.append(h("div","plcat",cat),grp=h("div","plgrp"));
     const c=h("div","plc"),i=h("div","pci");i.style.background=gr;i.innerHTML=SV(ic);c.append(i,h("b","",t),h("span","",d));grp.append(c);
   });
   b.append(grid);
